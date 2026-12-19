@@ -1,27 +1,31 @@
 # RepoTrace v0.1 ten-day delivery plan
 
-**Status** — Proposed for approval. Implementation has yet to begin.
+**Status** — Approved on December 19, 2026. Day 1 passed.
 
-**Schedule** — December 17–26, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan assumes 24 focused hours across the ten days and approval in time to start on December 17. Shift the dates together if the start date changes. Days 1–3 are the eight-hour foundation milestone.
+**Schedule** — December 19–28, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan allocates 24 focused hours across the ten days. Days 1–3 are the eight-hour foundation milestone.
 
 **Day 10 outcome** — A cleanly installable Python CLI that can answer “What may depend on the Python code changed between these two commits, and what source evidence supports that?” A user can reproduce the answer on an included fixture and inspect a separate, measured example from a public repository.
 
-**Day 1 setup** — The current shell defaults to Python 3.9.6. Provision a Python 3.11+ interpreter before creating the project environment.
+**Day 1 setup** — The Windows development shell has Python 3.11.9. See [development setup](DEVELOPMENT.md) for editable installation and smoke-test commands.
 
 ## Daily deadlines
 
 | Day and deadline (IST) | Time | Build | Acceptance check |
 | --- | ---: | --- | --- |
-| 1 · Thu Dec 17 | 2 h | Confirm the supported patterns and CLI below. Set up Python 3.11+, packaging, `argparse`, pytest, and a tiny Git fixture design. | In a fresh virtual environment, install the editable package, run `repotrace --help`, and pass the first smoke test. |
-| 2 · Fri Dec 18 | 3 h | Implement bounded local discovery, source encoding detection, AST parsing, symbol IDs, and diagnostics. | A flat-layout fixture and a `src/` fixture produce the expected symbols and spans. Invalid, oversized, and symlinked files are reported and valid files continue to index. |
-| 3 · Sat Dec 19 | 3 h | Build the module lookup, import resolver, directed graph, and `index` JSON output. | The fixture exports deterministic import edges for absolute, relative, and aliased imports. Unresolved imports and collisions have diagnostics. **Foundation milestone.** |
-| 4 · Sun Dec 20 | 3 h | Add supported direct calls, evidence locations, and conservative name-binding checks. | Expected call edges match the fixture. A shadowed binding, duplicate definition, and arbitrary object method create no guessed edge. |
-| 5 · Mon Dec 21 | 2 h | Implement `dependencies` and `dependents` with depth-limited BFS and source evidence. | On a cyclic fixture, both query directions return the expected nodes once, at the expected shortest distances. |
-| 6 · Tue Dec 22 | 3 h | Read two Git commit snapshots, detect changed Python paths, and map line ranges to symbols in the matching snapshot. | Integration tests verify an insertion, a deleted line within a surviving function, a module-level edit, and a warning for a removed definition. Comparing commits leaves repository state untouched. |
-| 7 · Wed Dec 23 | 2 h | Wire changed symbols into reverse traversal and ship text and JSON impact reports. | A two-commit fixture returns a changed leaf, a direct caller, and an indirect caller with a source-backed path. Removed symbols and skipped files have visible diagnostics. **End-to-end milestone.** |
-| 8 · Thu Dec 24 | 2 h | Run fixture evaluation and one pinned public repository demonstration. Record results in `BENCHMARKS.md`. | Publish reproducible commands in the repo, exact commit(s), hardware and versions, fixture scores, timing and counts, and one manually checked evidence path. |
-| 9 · Fri Dec 25 | 2 h | Write the quickstart, supported patterns, and changelog. Build a wheel and add CI for packaging and tests. | Install the wheel in a clean environment and follow the README through the fixture without repository-specific dependencies. CI or equivalent local checks pass on the Python versions declared as tested. |
-| 10 · Sat Dec 26 | 2 h | Fix release blockers and rerun the release checklist. Prepare the versioned artifact and release notes. | Tests, wheel install, README commands, and the public demo pass. The `v0.1.0` release candidate is ready for distribution. |
+| 1 · Sat Dec 19 | 2 h | Confirm the supported patterns and CLI below. Set up Python 3.11+, packaging, `argparse`, pytest, and a tiny Git fixture design. | In a fresh virtual environment, install the editable package, run `repotrace --help`, and pass the first smoke test. |
+| 2 · Sun Dec 20 | 3 h | Implement bounded local discovery, source encoding detection, AST parsing, symbol IDs, and diagnostics. | A flat-layout fixture and a `src/` fixture produce the expected symbols and spans. Invalid, oversized, and symlinked files are reported and valid files continue to index. |
+| 3 · Mon Dec 21 | 3 h | Build the module lookup, import resolver, directed graph, and `index` JSON output. | The fixture exports deterministic import edges for absolute, relative, and aliased imports. Unresolved imports and collisions have diagnostics. **Foundation milestone.** |
+| 4 · Tue Dec 22 | 3 h | Add supported direct calls, evidence locations, and conservative name-binding checks. | Expected call edges match the fixture. A shadowed binding, duplicate definition, and arbitrary object method create no guessed edge. |
+| 5 · Wed Dec 23 | 2 h | Implement `dependencies` and `dependents` with depth-limited BFS and source evidence. | On a cyclic fixture, both query directions return the expected nodes once, at the expected shortest distances. |
+| 6 · Thu Dec 24 | 3 h | Read two Git commit snapshots, detect changed Python paths, and map line ranges to symbols in the matching snapshot. | Integration tests verify an insertion, a deleted line within a surviving function, a module-level edit, and a warning for a removed definition. Comparing commits leaves repository state untouched. |
+| 7 · Fri Dec 25 | 2 h | Wire changed symbols into reverse traversal and ship text and JSON impact reports. | A two-commit fixture returns a changed leaf, a direct caller, and an indirect caller with a source-backed path. Removed symbols and skipped files have visible diagnostics. **End-to-end milestone.** |
+| 8 · Sat Dec 26 | 2 h | Run fixture evaluation and one pinned public repository demonstration. Record results in `BENCHMARKS.md`. | Publish reproducible commands in the repo, exact commit(s), hardware and versions, fixture scores, timing and counts, and one manually checked evidence path. |
+| 9 · Sun Dec 27 | 2 h | Write the quickstart, supported patterns, and changelog. Build a wheel and add CI for packaging and tests. | Install the wheel in a clean environment and follow the README through the fixture without repository-specific dependencies. CI or equivalent local checks pass on the Python versions declared as tested. |
+| 10 · Mon Dec 28 | 2 h | Fix release blockers and rerun the release checklist. Prepare the versioned artifact and release notes. | Tests, wheel install, README commands, and the public demo pass. The `v0.1.0` release candidate is ready for distribution. |
+
+## Daily checkpoints
+
+**Day 1 · Dec 19 · Passed in about 5 minutes.** Confirmed the Python 3.11 scope and CLI contract below. Installed `repotrace` in editable mode with the `test` extra in a fresh Python 3.11.9 environment on Windows. `repotrace --help` exited 0, an unknown option exited 2, and the installed CLI smoke test passed with pytest 9.2.0. The two-commit fixture design is ready. Day 2 starts with bounded file discovery and AST extraction. No blocker is open.
 
 ## Technical design
 
@@ -57,6 +61,20 @@ repotrace impact REPO --base REV --head REV [--depth N] [--json]
 
 `index --json` serves as graph export. Queries accept a graph ID or a unique qualified name and list candidates on ambiguity. Each command builds its graph for the specified input. Default depth is 3. JSON includes `schema_version`, diagnostics, and an analysis completeness flag for failed or skipped inputs. An empty successful query exits 0, invalid CLI usage exits 2, and a fatal analysis failure exits 1. Warnings and partial results remain visible in both output formats.
 
+## Two-commit fixture design
+
+Create the commits in a temporary Git repository with test-local identity. Use `demo/` with `__init__.py` for the flat layout and reuse the same Python files under `src/demo/` for the `src/` layout. Compare the resulting symbol names and source spans, with repository-relative paths and IDs reflecting each layout. Keep the expected graph and source locations as hand-written test data.
+
+| File under `demo/` | Base contents | Head change and expected result |
+| --- | --- | --- |
+| `leaf.py` | `compute()` has an unused local assignment followed by a return. | Delete the assignment. The old line maps to the surviving `demo.leaf.compute` ID. |
+| `service.py` | `from .leaf import compute as run`. `process()` returns `run()`. | The call at `return run()` makes `demo.service.process` a direct dependent of `compute`. |
+| `api.py` | `import demo.service as service`. `handle()` returns `service.process()`. | The call at `return service.process()` gives `demo.api.handle` a distance of two from `compute`, with both call sites in the evidence path. |
+| `settings.py` | A module-level `MODE` assignment. | Edit the assignment. The changed ID is `demo.settings`. |
+| `extras.py` | An async function with a nested definition, followed by `obsolete()`. | Insert a line in the async function and remove `obsolete()`. Expect the surviving async ID and a removal diagnostic with the old span. |
+
+Add small, isolated variants for negative and boundary checks. A parameter named `run` shadows the imported alias, two same-scope definitions make the binding ambiguous, and `obj.compute()` exercises unsupported dispatch. A separate module defining `compute()` verifies that identical simple names stay independent. Two modules importing each other exercise cycle handling. An invalid Python file checks that valid files still index. Keep these variants out of the main caller chain so its expected distances can be checked directly.
+
 ## Evaluation and release
 
 - **Controlled ground truth** — Define expected symbols, edge kinds and locations, unresolved reasons, changed IDs, dependencies, and shortest paths before running the fixture. Include relative imports, aliases, an independent duplicate name, shadowing, async or nested definitions, cycles, a parse failure, a deleted line, and a removed definition. Require exact matches for the supported fixture cases and no guessed edges in the negative cases. Report import and call precision and recall separately for that defined fixture set. Compare the end-to-end result with a changed-files-only baseline.
@@ -65,4 +83,4 @@ repotrace impact REPO --base REV --head REV [--depth N] [--json]
 - **Scope cuts** — Defer the UI, API, AI, persistent indexing, standalone search, full Python name resolution, and runtime coverage. Optional after the release checklist is green is a static test suggestion that filters impacted nodes to top-level `test_*` functions in pytest-style filenames. It can miss fixture and runtime dependencies. Markdown reports, another real-world demo, and package registry distribution follow only if core work is complete.
 - **If a milestone slips** — Narrow supported call and import forms before the Day 7 gate, with fixtures and docs updated to match. Keep one cross-module import and call pattern, commit comparison, source-backed impact paths, JSON, and the public demo. Use Day 10 for blockers before optional polish. If the release checklist still fails, report the failed gate and retain pre-release status.
 
-At each daily checkpoint, record what passed, time spent, and the next blocker in this roadmap. Resume from the first unmet acceptance check. After approval, Day 1 starts with the package scaffold and the fixture shape that Days 2–7 will exercise.
+At each daily checkpoint, record what passed, time spent, and the next blocker in this roadmap. Resume from the first unmet acceptance check.

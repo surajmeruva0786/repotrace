@@ -83,7 +83,7 @@ The initial version should work entirely on the CPU.
 
 ### Time constraints
 
-The current v0.1 delivery window is **December 17–26, 2026 (IST)**, assuming a December 17 start and 24 focused hours. The [ten-day roadmap](ROADMAP.md) contains the daily deadlines, acceptance checks, and release scope. The earlier six-to-ten-hour estimate below now applies to the foundation milestone.
+The current v0.1 delivery window is **December 19–28, 2026 (IST)**, starting on December 19 with 24 focused hours allocated. The [ten-day roadmap](ROADMAP.md) contains the daily deadlines, acceptance checks, and release scope. The earlier six-to-ten-hour estimate below now applies to the foundation milestone.
 
 I am developing three flagship portfolio projects during my remaining ChatGPT Plus subscription period:
 
@@ -2668,7 +2668,7 @@ Success is measured by correctness, explainability, performance, maintainability
 
 ## 40. Immediate next task
 
-The proposed [v0.1 technical plan and ten-day schedule](ROADMAP.md) are ready for approval. Once approved, begin with Day 1 and update the roadmap at each daily checkpoint.
+The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. Follow the roadmap from Day 1 and update it at each daily checkpoint.
 
 Do not begin by generating the complete application.
 
