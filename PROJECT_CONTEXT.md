@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** Day 1 of v0.1 is complete. RepoTrace has an installable Python package, an `argparse` entry point, and a passing smoke test for the installed CLI. See the [Day 1 checkpoint](ROADMAP.md#day-1-checkpoint).
+**Current status:** Days 1 and 2 of v0.1 are complete. RepoTrace has an installable Python package and a local indexing API that discovers and parses Python files, extracts symbols, and reports diagnostics. See the [Day 2 checkpoint](ROADMAP.md#day-2-checkpoint).
 
 ---
 
@@ -2668,9 +2668,9 @@ Success is measured by correctness, explainability, performance, maintainability
 
 ## 40. Implementation handoff
 
-The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The Day 1 scaffold passed its acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) defines the cases that later milestones will implement and verify.
+The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The Day 1 scaffold and Day 2 local index passed their acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) defines the cases that later milestones will implement and verify.
 
-Day 2 covers bounded local file discovery, source encoding detection, Python AST parsing, stable symbol IDs, and diagnostics. Its acceptance check covers flat and `src/` layouts, expected symbol spans, and continued indexing when inputs are invalid, oversized, or symlinked. Update the roadmap at each daily checkpoint.
+Day 3 uses the [parsed module and symbol index](ARCHITECTURE.md) to build the module lookup, resolve imports, and emit the directed graph through `repotrace index --json`. The fixtures must show deterministic edges for absolute, relative, and aliased imports, with diagnostics for collisions and unresolved imports. Update the roadmap at each daily checkpoint.
 
 ### Initial planning requirements
 

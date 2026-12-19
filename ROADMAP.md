@@ -1,6 +1,6 @@
 # RepoTrace v0.1 ten-day delivery plan
 
-**Status** — Approved on December 19, 2026. Day 1 passed.
+**Status** — Approved on December 19, 2026. Days 1 and 2 passed.
 
 **Schedule** — December 19–28, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan allocates 24 focused hours across the ten days. Days 1–3 are the eight-hour foundation milestone.
 
@@ -30,6 +30,12 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 - **Completed on December 19, 2026 IST.** Added the `src/repotrace/` package, the setuptools configuration and `test` extra in [`pyproject.toml`](pyproject.toml), the `argparse` entry point, and a smoke test for the installed command. Confirmed the v0.1 Python 3.11 baseline and [CLI contract](#cli-contract).
 - **Verified.** Editable installation passed in a fresh Windows virtual environment with Python 3.11.9. `repotrace --help` exited `0`, an unknown option exited `2`, pytest 9.2.0 reported `1 passed`, and `pip check` reported no broken requirements. The checkpoint took about five minutes.
 - **Ready for Day 2.** The [two-commit fixture design](#two-commit-fixture-design) specifies cases and expected outcomes for later tests. Start with bounded local discovery, encoding detection, AST extraction, symbol IDs, and diagnostics. There are no open blockers.
+
+### Day 2 checkpoint
+
+- **Completed on December 19, 2026 IST.** Implemented bounded local discovery, source decoding, AST extraction, qualified symbols with stable IDs, and diagnostics. The [indexing API](DEVELOPMENT.md#day-2-local-indexing) exposes scan limits and exclusions. The [architecture notes](ARCHITECTURE.md) record the file-reading and symbol identity rules.
+- **Verified.** Both fixture layouts produced the expected module names, symbols, and spans. Invalid, oversized, and linked inputs produced diagnostics while valid files continued to index. On Windows with Python 3.11.9 and pytest 9.2.0, all nine tests passed, including a real directory junction and simulated file symlink metadata. The account lacked permission to create a native file symlink. Implementation and acceptance checks took about eight minutes.
+- **Ready for Day 3.** Build the module lookup, import resolver, and directed graph from the parsed modules, then expose them with `index --json`. There are no open blockers.
 
 ## Technical design
 
