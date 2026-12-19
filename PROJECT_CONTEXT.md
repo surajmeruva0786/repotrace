@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** Starting from scratch.
+**Current status:** Day 1 of v0.1 is complete. RepoTrace has an installable Python package, an `argparse` entry point, and a passing smoke test for the installed CLI. See the [Day 1 checkpoint](ROADMAP.md#day-1-checkpoint).
 
 ---
 
@@ -2666,15 +2666,15 @@ Success is measured by correctness, explainability, performance, maintainability
 
 ---
 
-## 40. Immediate next task
+## 40. Implementation handoff
 
-The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. Follow the roadmap from Day 1 and update it at each daily checkpoint.
+The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The Day 1 scaffold passed its acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) defines the cases that later milestones will implement and verify.
 
-Do not begin by generating the complete application.
+Day 2 covers bounded local file discovery, source encoding detection, Python AST parsing, stable symbol IDs, and diagnostics. Its acceptance check covers flat and `src/` layouts, expected symbol spans, and continued indexing when inputs are invalid, oversized, or symlinked. Update the roadmap at each daily checkpoint.
 
-First, perform a detailed technical planning phase.
+### Initial planning requirements
 
-I want you to:
+The initial technical plan addressed the following requirements.
 
 1. Review the complete project context.
 2. Identify flaws and unrealistic assumptions.
@@ -2696,9 +2696,7 @@ I want you to:
 18. Create a realistic implementation sequence for six to ten hours of initial development.
 19. Clearly distinguish mandatory features from stretch goals.
 
-Present the finalized technical plan to me for approval before beginning large-scale implementation.
-
-After approval, proceed systematically.
+Present any new large-scale implementation plan for approval before beginning that work. The current v0.1 implementation follows the approved roadmap.
 
 The ultimate goal is to make RepoTrace a serious open-source code intelligence engine that demonstrates my ability to build software using fundamental computer science concepts.
 

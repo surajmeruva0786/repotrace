@@ -6,7 +6,7 @@
 
 **Day 10 outcome** — A cleanly installable Python CLI that can answer “What may depend on the Python code changed between these two commits, and what source evidence supports that?” A user can reproduce the answer on an included fixture and inspect a separate, measured example from a public repository.
 
-**Day 1 setup** — The Windows development shell has Python 3.11.9. See [development setup](DEVELOPMENT.md) for editable installation and smoke-test commands.
+See [development setup](DEVELOPMENT.md) for editable installation and smoke-test commands.
 
 ## Daily deadlines
 
@@ -25,7 +25,11 @@
 
 ## Daily checkpoints
 
-**Day 1 · Dec 19 · Passed in about 5 minutes.** Confirmed the Python 3.11 scope and CLI contract below. Installed `repotrace` in editable mode with the `test` extra in a fresh Python 3.11.9 environment on Windows. `repotrace --help` exited 0, an unknown option exited 2, and the installed CLI smoke test passed with pytest 9.2.0. The two-commit fixture design is ready. Day 2 starts with bounded file discovery and AST extraction. No blocker is open.
+### Day 1 checkpoint
+
+- **Completed on December 19, 2026 IST.** Added the `src/repotrace/` package, the setuptools configuration and `test` extra in [`pyproject.toml`](pyproject.toml), the `argparse` entry point, and a smoke test for the installed command. Confirmed the v0.1 Python 3.11 baseline and [CLI contract](#cli-contract).
+- **Verified.** Editable installation passed in a fresh Windows virtual environment with Python 3.11.9. `repotrace --help` exited `0`, an unknown option exited `2`, pytest 9.2.0 reported `1 passed`, and `pip check` reported no broken requirements. The checkpoint took about five minutes.
+- **Ready for Day 2.** The [two-commit fixture design](#two-commit-fixture-design) specifies cases and expected outcomes for later tests. Start with bounded local discovery, encoding detection, AST extraction, symbol IDs, and diagnostics. There are no open blockers.
 
 ## Technical design
 
