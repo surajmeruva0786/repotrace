@@ -1,6 +1,6 @@
 # RepoTrace v0.1 ten-day delivery plan
 
-**Status** — Approved on December 19, 2026. Days 1 and 2 passed.
+**Status** — Approved on December 19, 2026. Days 1–3 passed, completing the foundation milestone.
 
 **Schedule** — December 19–28, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan allocates 24 focused hours across the ten days. Days 1–3 are the eight-hour foundation milestone.
 
@@ -36,6 +36,12 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 - **Completed on December 19, 2026 IST.** Implemented bounded local discovery, source decoding, AST extraction, qualified symbols with stable IDs, and diagnostics. The [indexing API](DEVELOPMENT.md#day-2-local-indexing) exposes scan limits and exclusions. The [architecture notes](ARCHITECTURE.md) record the file-reading and symbol identity rules.
 - **Verified.** Both fixture layouts produced the expected module names, symbols, and spans. Invalid, oversized, and linked inputs produced diagnostics while valid files continued to index. On Windows with Python 3.11.9 and pytest 9.2.0, all nine tests passed, including a real directory junction and simulated file symlink metadata. The account lacked permission to create a native file symlink. Implementation and acceptance checks took about eight minutes.
 - **Ready for Day 3.** Build the module lookup, import resolver, and directed graph from the parsed modules, then expose them with `index --json`. There are no open blockers.
+
+### Day 3 checkpoint
+
+- **Completed on December 20, 2026 IST.** Built the module lookup, import resolver, directed graph, and `repotrace index` in text and JSON modes. The graph preserves source locations and keeps both forward and reverse adjacency.
+- **Verified.** Flat and `src/` fixtures produced the expected edges and evidence for absolute, relative, and aliased imports. Collisions and unresolved imports produced diagnostics. Repeated installed CLI runs yielded identical JSON. All 14 tests passed on Windows with Python 3.11.9 and pytest 9.2.0, including the existing junction regression. Implementation and verification took about five minutes.
+- **Ready for Day 4.** Add source-backed direct call edges and conservative name-binding checks. There are no open blockers.
 
 ## Technical design
 

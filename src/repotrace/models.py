@@ -27,6 +27,17 @@ class Symbol:
 
 
 @dataclass(frozen=True)
+class Edge:
+    source_id: str
+    target_id: str
+    kind: str
+    path: str
+    line: int
+    column: int
+    resolution_method: str
+
+
+@dataclass(frozen=True)
 class ParsedModule:
     path: str
     import_name: str | None

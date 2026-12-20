@@ -16,8 +16,12 @@ Each module, class, function, and method has an ID, a kind, a qualified name, a 
 
 Stable IDs encode the relative path, kind, and qualified name as a JSON array. Line offsets are separate, so they can change while a definition retains its ID. Repeated names within a lexical scope add source-order ordinals and produce `ambiguous_binding` diagnostics. Ordinals also distinguish descendants of repeated definitions. The `ambiguous` flag identifies symbols whose ordinal-based IDs are unsuitable for matching across commits.
 
-## Diagnostics and graph handoff
+## Import resolution and dependency graph
 
-Diagnostics carry a relative path, a reason, and source or owner information when available. Expected exclusions and repeated bindings remain visible in a complete index. Limits, unreadable inputs, links, and parse failures mark it partial. Unaffected files still contribute symbols when they fall within the scan budgets.
+[`ImportResolver`](src/repotrace/imports.py) looks up parsed modules by import name. It requires a unique match for each dotted prefix and target. Colliding names produce diagnostics on each candidate path, and imports through a colliding prefix remain unresolved. Relative imports derive their anchor from the owning module's regular package. [Python import statement reference](https://docs.python.org/3.11/reference/simple_stmts.html#the-import-statement)
 
-Day 3 builds the module lookup, resolves imports, and adds graph output. Dependency edges will point from the dependent to its dependency, with lexical containment represented by `parent_id`. See the [technical design](ROADMAP.md#technical-design) for the remaining graph and CLI contract.
+The resolver handles imports directly in the module body, including aliases. `import pkg.mod` targets the named module. `from pkg.mod import name` records the declaring module as a dependency and can also target a unique unconditional definition or a known child module. When a package imports its own member, the `from` base omits the redundant self-edge. Competing bindings, deferred import forms, and external or missing modules produce diagnostics. The resolver inspects repository ASTs and leaves runtime import behavior outside its scope.
+
+[`build_graph`](src/repotrace/graph.py) stores symbols by ID and builds forward and reverse adjacency from the same ordered edges. Each `IMPORTS` edge points from the dependent module to its dependency. Containment uses `parent_id`. Import evidence refers to the imported name in its statement, with a one-based line and one-based UTF-8 byte column. Distinct import sites keep distinct edges.
+
+Diagnostics carry a relative path, a reason, and source or owner information when available. The `complete` flag describes source coverage. Expected exclusions, unresolved imports, and ambiguous bindings can appear in a complete report. Limits, unreadable inputs, links, and parse failures mark it partial. Day 4 builds on this graph to add supported direct calls.
