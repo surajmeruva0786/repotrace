@@ -4,38 +4,9 @@ import ast
 from collections import defaultdict
 
 from repotrace.models import Diagnostic, Edge, ParsedModule, Symbol
+from repotrace.scopes import DEFINITIONS, scope_bindings
 
-DEFINITIONS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
-
-
-def _module_bindings(tree: ast.Module) -> dict[str, list[ast.AST]]:
-    """Collect definitions and competing writes in the module's lexical scope."""
-    bindings: dict[str, list[ast.AST]] = defaultdict(list)
-    pending: list[ast.AST] = list(tree.body)
-    while pending:
-        node = pending.pop()
-        if isinstance(node, DEFINITIONS):
-            bindings[node.name].append(node)
-        elif isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
-            bindings[node.id].append(node)
-        elif isinstance(node, (ast.Import, ast.ImportFrom)):
-            for alias in node.names:
-                bindings[alias.asname or alias.name.split(".", 1)[0]].append(node)
-        elif isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)) and node.name:
-            bindings[node.name].append(node)
-        elif isinstance(node, ast.MatchMapping) and node.rest:
-            bindings[node.rest].append(node)
-
-        for field, value in ast.iter_fields(node):
-            if field == "body" and isinstance(node, (*DEFINITIONS, ast.Lambda)):
-                continue
-            if field == "target" and isinstance(node, ast.comprehension):
-                continue
-            if isinstance(value, ast.AST):
-                pending.append(value)
-            elif isinstance(value, list):
-                pending.extend(child for child in value if isinstance(child, ast.AST))
-    return dict(bindings)
+ImportBindings = dict[str, tuple[Symbol, tuple[str, ...]]]
 
 
 def _from_base(module: ParsedModule, node: ast.ImportFrom) -> str | None:
@@ -77,11 +48,9 @@ class ImportResolver:
                 return "external_or_missing"
         return candidates[0]
 
-    def _from_member(
-        self, module: ParsedModule, name: str, own_import: ast.ImportFrom | None
-    ) -> tuple[Symbol, str] | str:
+    def bindings(self, module: ParsedModule) -> dict[str, list[ast.AST]]:
         if module.path not in self._bindings:
-            self._bindings[module.path] = _module_bindings(module.tree)
+            self._bindings[module.path] = scope_bindings(module.tree.body)
             self._direct[module.path] = set(module.tree.body)
             direct = {node.name for node in module.tree.body if isinstance(node, DEFINITIONS)}
             self._exports[module.path] = {
@@ -90,8 +59,16 @@ class ImportResolver:
                 if symbol.parent_id == module.symbols[0].id and not symbol.ambiguous
                 and symbol.qualified_name.rsplit(".", 1)[-1] in direct
             }
+        return self._bindings[module.path]
 
-        bindings = self._bindings[module.path]
+    def direct_symbol(self, module: ParsedModule, name: str) -> Symbol | None:
+        self.bindings(module)
+        return self._exports[module.path].get(name)
+
+    def resolve_member(
+        self, module: ParsedModule, name: str, own_import: ast.ImportFrom | None = None
+    ) -> tuple[Symbol, str] | str:
+        bindings = self.bindings(module)
         writes = [node for node in bindings.get(name, ()) if node is not own_import]
         exported = self._exports[module.path].get(name)
         child = (
@@ -118,9 +95,16 @@ class ImportResolver:
         return child
 
     def resolve(self, module: ParsedModule) -> tuple[list[Edge], list[Diagnostic]]:
+        edges, diagnostics, _ = self.resolve_with_bindings(module)
+        return edges, diagnostics
+
+    def resolve_with_bindings(
+        self, module: ParsedModule
+    ) -> tuple[list[Edge], list[Diagnostic], ImportBindings]:
         owner = module.symbols[0]
         edges: list[Edge] = []
         diagnostics: list[Diagnostic] = []
+        imported: ImportBindings = {}
         direct = set(module.tree.body)
 
         def report(alias: ast.alias, reason: str, reference: str) -> None:
@@ -148,7 +132,10 @@ class ImportResolver:
                     if isinstance(target, str):
                         report(alias, target, reference)
                     else:
-                        link(alias, target.symbols[0], "import_module")
+                        symbol = target.symbols[0]
+                        parts = alias.name.split(".")
+                        imported[alias.asname or parts[0]] = (symbol, () if alias.asname else tuple(parts[1:]))
+                        link(alias, symbol, "import_module")
                 elif base is None:
                     report(alias, "invalid_relative_import", reference)
                 else:
@@ -158,10 +145,11 @@ class ImportResolver:
                         continue
                     if target is not module:
                         link(alias, target.symbols[0], "from_module")
-                    member = self._from_member(target, alias.name, node if target is module else None)
+                    member = self.resolve_member(target, alias.name, node if target is module else None)
                     if isinstance(member, str):
                         report(alias, member, reference)
                     else:
                         symbol, method = member
+                        imported[alias.asname or alias.name] = (symbol, ())
                         link(alias, symbol, method)
-        return edges, diagnostics
+        return edges, diagnostics, imported

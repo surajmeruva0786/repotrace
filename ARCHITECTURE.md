@@ -24,4 +24,12 @@ The resolver handles imports directly in the module body, including aliases. `im
 
 [`build_graph`](src/repotrace/graph.py) stores symbols by ID and builds forward and reverse adjacency from the same ordered edges. Each `IMPORTS` edge points from the dependent module to its dependency. Containment uses `parent_id`. Import evidence refers to the imported name in its statement, with a one-based line and one-based UTF-8 byte column. Distinct import sites keep distinct edges.
 
-Diagnostics carry a relative path, a reason, and source or owner information when available. The `complete` flag describes source coverage. Expected exclusions, unresolved imports, and ambiguous bindings can appear in a complete report. Limits, unreadable inputs, links, and parse failures mark it partial. Day 4 builds on this graph to add supported direct calls.
+Diagnostics carry a relative path, a reason, and source or owner information when available. The `complete` flag describes source coverage. Expected exclusions, unresolved relationships, and ambiguous bindings can appear in a complete report. Limits, unreadable inputs, links, and parse failures mark it partial.
+
+## Direct call resolution
+
+[`CallResolver`](src/repotrace/calls.py) visits the bodies of module-level functions and methods of module-level classes, including async definitions. A bare call can target a unique unconditional function in the same module or a directly imported function, including an alias. A qualified call can target a function through a resolved module binding such as `mod.f()` or `pkg.mod.f()`. The call pass uses the bindings returned by import resolution.
+
+The resolver collects parameters and potential bindings across the whole caller scope before resolving any call. Later assignments, conditional writes, and competing global names can block resolution. Explicit writes or deletions along a qualified receiver path can also block it. Calls to decorated targets, arbitrary receivers such as `self.f()` and `obj.f()`, and higher-order dispatch remain unresolved. Calls inside nested functions, lambdas, comprehensions, and decorator expressions are outside the scanned caller scopes. [Python name binding rules](https://docs.python.org/3.11/reference/executionmodel.html#binding-of-names)
+
+A `CALLS` edge points from the caller symbol to the target function. Evidence uses the start of the call expression, with a one-based line and one-based UTF-8 byte column. The resolution method is `local_function`, `imported_function`, or `qualified_import`. Both edge kinds share the same forward and reverse adjacency for later queries.

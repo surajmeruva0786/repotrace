@@ -3,6 +3,7 @@
 from collections import defaultdict
 from dataclasses import asdict, dataclass
 
+from repotrace.calls import CallResolver
 from repotrace.imports import ImportResolver
 from repotrace.models import Diagnostic, Edge, RepositoryIndex, Symbol
 
@@ -32,12 +33,16 @@ def build_graph(index: RepositoryIndex) -> DependencyGraph:
         for module in sorted(index.modules, key=lambda module: module.path)
         for symbol in module.symbols
     }
-    resolver = ImportResolver(index.modules)
-    diagnostics = [*index.diagnostics, *resolver.collisions()]
+    imports = ImportResolver(index.modules)
+    calls = CallResolver(index.modules, imports)
+    diagnostics = [*index.diagnostics, *imports.collisions()]
     edges: set[Edge] = set()
     for module in index.modules:
-        imports, unresolved = resolver.resolve(module)
-        edges.update(imports)
+        import_edges, unresolved, bindings = imports.resolve_with_bindings(module)
+        edges.update(import_edges)
+        diagnostics.extend(unresolved)
+        call_edges, unresolved = calls.resolve(module, bindings)
+        edges.update(call_edges)
         diagnostics.extend(unresolved)
 
     ordered_edges = tuple(sorted(edges, key=lambda edge: (

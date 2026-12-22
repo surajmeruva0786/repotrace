@@ -29,7 +29,9 @@ def test_installed_cli_shows_help(tmp_path):
 
 def test_installed_index_exports_deterministic_partial_graph(tmp_path):
     (tmp_path / "leaf.py").write_text("def compute():\n    pass\n", encoding="utf-8")
-    (tmp_path / "app.py").write_text("from leaf import compute as run\n", encoding="utf-8")
+    (tmp_path / "app.py").write_text(
+        "from leaf import compute as run\ndef caller():\n    run()\n", encoding="utf-8"
+    )
     (tmp_path / "broken.py").write_text("def broken(:\n", encoding="utf-8")
 
     result = run_cli(tmp_path, "index", ".", "--json")
@@ -40,14 +42,18 @@ def test_installed_index_exports_deterministic_partial_graph(tmp_path):
     assert report["schema_version"] == 1
     assert report["complete"] is False
     names = {node["id"]: node["qualified_name"] for node in report["nodes"]}
-    assert {(names[edge["source_id"]], names[edge["target_id"]]) for edge in report["edges"]} == {
-        ("app", "leaf"), ("app", "leaf.compute"),
+    assert {
+        (edge["kind"], names[edge["source_id"]], names[edge["target_id"]]) for edge in report["edges"]
+    } == {
+        ("IMPORTS", "app", "leaf"), ("IMPORTS", "app", "leaf.compute"),
+        ("CALLS", "app.caller", "leaf.compute"),
     }
     assert [(item["path"], item["reason"]) for item in report["diagnostics"]] == [
         ("broken.py", "syntax_error"),
     ]
     text = run_cli(tmp_path, "index", ".")
     assert text.returncode == 0 and "(partial)" in text.stdout
+    assert "IMPORTS=2, CALLS=1" in text.stdout
     assert "broken.py:1: syntax_error" in text.stdout
 
 

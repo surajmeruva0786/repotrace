@@ -107,3 +107,82 @@ def test_resolution_diagnoses_collisions_and_unsupported_imports(tmp_path):
         ("consumer.py", 3), ("consumer.py", 5), ("consumer.py", 6), ("consumer.py", 12),
     }
     assert all(edge.resolution_method == "from_module" for edge in graph.edges)
+
+
+def test_call_edges_resolve_local_imported_and_qualified_functions(tmp_path):
+    write_sources(tmp_path, {
+        "demo/__init__.py": "",
+        "demo/leaf.py": "async def compute():\n    pass\n",
+        "demo/api.py": (
+            "from .leaf import compute as run\n"
+            "import demo.leaf as alias\n"
+            "from . import leaf as data\n"
+            "def local():\n    pass\n"
+            "async def handler():\n"
+            "    local()\n"
+            "    await run()\n"
+            "    await alias.compute()\n"
+            "    await data.compute()\n"
+            "class Worker:\n"
+            "    async def handle(self):\n"
+            "        await run()\n"
+        ),
+        "client.py": "import demo.leaf\nasync def caller():\n    await demo.leaf.compute()\n",
+    })
+    graph = build_graph(index_repository(tmp_path))
+    edges = [edge for edge in graph.edges if edge.kind == "CALLS"]
+
+    assert graph.diagnostics == ()
+    assert {
+        (graph.nodes[edge.source_id].qualified_name, graph.nodes[edge.target_id].qualified_name,
+         edge.line, edge.column, edge.resolution_method)
+        for edge in edges
+    } == {
+        ("client.caller", "demo.leaf.compute", 3, 11, "qualified_import"),
+        ("demo.api.handler", "demo.api.local", 7, 5, "local_function"),
+        ("demo.api.handler", "demo.leaf.compute", 8, 11, "imported_function"),
+        ("demo.api.handler", "demo.leaf.compute", 9, 11, "qualified_import"),
+        ("demo.api.handler", "demo.leaf.compute", 10, 11, "qualified_import"),
+        ("demo.api.Worker.handle", "demo.leaf.compute", 13, 15, "imported_function"),
+    }
+    assert len(edges) == 6
+    for edge in edges:
+        assert edge in graph.forward[edge.source_id]
+        assert edge in graph.reverse[edge.target_id]
+
+
+def test_calls_do_not_guess_through_shadowing_duplicates_or_dispatch(tmp_path):
+    write_sources(tmp_path, {
+        "target.py": "def compute():\n    pass\n@decorator\ndef wrapped():\n    pass\n",
+        "app.py": (
+            "from target import compute as run, wrapped\n"
+            "import target as alias\n"
+            "def repeated():\n    pass\ndef repeated():\n    pass\n"
+            "if flag:\n    def conditional():\n        pass\n"
+            "def shadowed(run):\n    run()\n"
+            "def later_assignment():\n    run()\n    run = replacement\n"
+            "def attribute_write():\n    alias.compute()\n    alias.compute = replacement\n"
+            "def dynamic(obj):\n    obj.compute()\n    repeated()\n    conditional()\n    wrapped()\n"
+            "def outer():\n    def inner():\n        run()\n    callback = lambda: run()\n"
+            "    return [run() for run in callbacks]\n"
+        ),
+    })
+    graph = build_graph(index_repository(tmp_path))
+
+    assert graph.complete
+    assert all(edge.kind == "IMPORTS" for edge in graph.edges)
+    actual = {
+        (graph.nodes[item.owner_id].qualified_name, item.line, item.reason, item.reference)
+        for item in graph.diagnostics if item.path == "app.py"
+    }
+    assert actual == {
+        ("app", 3, "ambiguous_binding", "repeated"),
+        ("app", 5, "ambiguous_binding", "repeated"),
+        ("app.shadowed", 11, "ambiguous_binding", "run"),
+        ("app.later_assignment", 13, "ambiguous_binding", "run"),
+        ("app.attribute_write", 16, "ambiguous_binding", "alias.compute"),
+        ("app.dynamic", 19, "unsupported_dispatch", "obj.compute"),
+        ("app.dynamic", 20, "ambiguous_binding", "repeated"),
+        ("app.dynamic", 21, "unsupported_binding", "conditional"),
+        ("app.dynamic", 22, "unsupported_binding", "wrapped"),
+    }

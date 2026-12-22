@@ -34,8 +34,10 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(graph.to_report(), indent=2))
     else:
         status = "complete" if graph.complete else "partial"
-        print(f"Indexed {len(repository.modules)} Python files, {len(graph.nodes)} symbols, "
-              f"and {len(graph.edges)} import edges ({status}).")
+        call_count = sum(edge.kind == "CALLS" for edge in graph.edges)
+        import_count = len(graph.edges) - call_count
+        print(f"Indexed {len(repository.modules)} Python files and {len(graph.nodes)} symbols "
+              f"({status}). Edges by kind (IMPORTS={import_count}, CALLS={call_count}).")
         for item in graph.diagnostics:
             location = f"{item.path}:{item.line}" if item.line is not None else item.path
             reference = f" ({item.reference})" if item.reference is not None else ""

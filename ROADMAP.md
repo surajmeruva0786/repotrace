@@ -1,6 +1,6 @@
 # RepoTrace v0.1 ten-day delivery plan
 
-**Status** — Approved on December 19, 2026. Days 1–3 passed, completing the foundation milestone.
+**Status** — Approved on December 19, 2026. Days 1–4 passed. The index exports source-backed imports and supported direct calls.
 
 **Schedule** — December 19–28, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan allocates 24 focused hours across the ten days. Days 1–3 are the eight-hour foundation milestone.
 
@@ -42,6 +42,12 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 - **Completed on December 20, 2026 IST.** Built the module lookup, import resolver, directed graph, and `repotrace index` in text and JSON modes. The graph preserves source locations and keeps both forward and reverse adjacency.
 - **Verified.** Flat and `src/` fixtures produced the expected edges and evidence for absolute, relative, and aliased imports. Collisions and unresolved imports produced diagnostics. Repeated installed CLI runs yielded identical JSON. All 14 tests passed on Windows with Python 3.11.9 and pytest 9.2.0, including the existing junction regression. Implementation and verification took about five minutes.
 - **Ready for Day 4.** Add source-backed direct call edges and conservative name-binding checks. There are no open blockers.
+
+### Day 4 checkpoint
+
+- **Completed on December 22, 2026 IST.** Added `CALLS` edges for same-module functions, direct import aliases, and qualified module imports. Call edges carry the owning symbol and call-site evidence. Text reports count both edge kinds, and JSON uses the existing schema.
+- **Verified.** Exact call edges and locations matched the fixture, including async functions and method bodies. Shadowed names, duplicate definitions, competing attribute writes, and arbitrary receivers produced diagnostics. The installed CLI serialized both edge kinds. All 16 tests passed on Windows with Python 3.11.9 and pytest 9.2.0. Implementation and verification took about five minutes.
+- **Ready for Day 5.** Add depth-limited forward and reverse traversals and evidence paths for `dependencies` and `dependents`. There are no open blockers.
 
 ## Technical design
 

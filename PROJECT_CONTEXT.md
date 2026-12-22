@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** The v0.1 foundation milestone is complete. `repotrace index` scans local Python repositories, extracts symbols, resolves supported imports, and exports a directed graph and diagnostics as JSON. See the [Day 3 checkpoint](ROADMAP.md#day-3-checkpoint).
+**Current status:** Day 4 is complete. `repotrace index` scans local Python repositories and exports a directed graph with source-backed `IMPORTS` and `CALLS` edges and diagnostics. See the [Day 4 checkpoint](ROADMAP.md#day-4-checkpoint).
 
 ---
 
@@ -2668,9 +2668,9 @@ Success is measured by correctness, explainability, performance, maintainability
 
 ## 40. Implementation handoff
 
-The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The Day 1 scaffold, Day 2 local index, and Day 3 import graph passed their acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) defines the cases that later milestones will implement and verify.
+The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The package scaffold, local index, import graph, and direct call resolver passed their acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) defines the cases that later milestones will implement and verify.
 
-Day 4 uses the [parsed modules and dependency graph](ARCHITECTURE.md) to add source-backed direct calls through supported local and imported function bindings. The fixtures must verify the expected call edges and reject guesses for shadowed names, duplicate definitions, and arbitrary method dispatch. Update the roadmap at each daily checkpoint.
+Day 5 uses the [forward and reverse graph adjacency](ARCHITECTURE.md#import-resolution-and-dependency-graph) for depth-limited `dependencies` and `dependents` queries. Verify shortest distances, source evidence, and one result per reachable node on a cyclic fixture. Update the roadmap at each daily checkpoint.
 
 ### Initial planning requirements
 

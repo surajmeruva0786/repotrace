@@ -66,3 +66,9 @@ repotrace index . --json
 Text output reports scan counts and diagnostics. JSON schema version `1` includes `complete`, `nodes`, `edges`, and `diagnostics` alongside `schema_version`. Edge endpoints reference node IDs. Edge evidence includes the repository-relative source path, line, column, and resolution method. The CLI returns `0` for a successful report, including a partial scan, `1` when the repository path cannot be opened, and `2` for invalid CLI usage.
 
 Run `python -m pytest tests/test_graph.py tests/test_cli.py` to verify import resolution, graph direction and evidence, deterministic JSON, and exit codes. See [import resolution and graph architecture](ARCHITECTURE.md#import-resolution-and-dependency-graph) for supported forms and diagnostic behavior.
+
+## Day 4 call graph
+
+`repotrace index . --json` now includes `CALLS` edges alongside `IMPORTS` edges in schema version `1`. Filter `edges` by `kind` to inspect call relationships. Each call edge points from a caller symbol to a function and includes the call site and resolution method. The text report counts both edge kinds.
+
+Run `python -m pytest tests/test_graph.py tests/test_cli.py` to verify supported local and imported calls, exact source locations, and diagnostics for shadowed or unsupported bindings. See [direct call resolution](ARCHITECTURE.md#direct-call-resolution) for the implemented scope.
