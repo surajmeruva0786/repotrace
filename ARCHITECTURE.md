@@ -32,4 +32,12 @@ Diagnostics carry a relative path, a reason, and source or owner information whe
 
 The resolver collects parameters and potential bindings across the whole caller scope before resolving any call. Later assignments, conditional writes, and competing global names can block resolution. Explicit writes or deletions along a qualified receiver path can also block it. Calls to decorated targets, arbitrary receivers such as `self.f()` and `obj.f()`, and higher-order dispatch remain unresolved. Calls inside nested functions, lambdas, comprehensions, and decorator expressions are outside the scanned caller scopes. [Python name binding rules](https://docs.python.org/3.11/reference/executionmodel.html#binding-of-names)
 
-A `CALLS` edge points from the caller symbol to the target function. Evidence uses the start of the call expression, with a one-based line and one-based UTF-8 byte column. The resolution method is `local_function`, `imported_function`, or `qualified_import`. Both edge kinds share the same forward and reverse adjacency for later queries.
+A `CALLS` edge points from the caller symbol to the target function. Evidence uses the start of the call expression, with a one-based line and one-based UTF-8 byte column. The resolution method is `local_function`, `imported_function`, or `qualified_import`. Both edge kinds share the same forward and reverse adjacency.
+
+## Dependency traversal
+
+[`traverse`](src/repotrace/traversal.py) uses a `deque` for breadth-first search. `dependencies` follows outgoing `IMPORTS` and `CALLS` edges. `dependents` follows incoming edges. The search marks each node when it is queued, so cycles terminate and each result appears once at its shortest distance. The start symbol is excluded from the results.
+
+Each visit keeps the first evidence edge that reached the node. The graph's stable edge order determines which shortest path wins when distances tie. Evidence retains original edge direction, so a dependency path runs from the queried symbol to the result, and a dependent path runs from the result to the queried symbol. Each edge includes its source path, line, column, and resolution method.
+
+The search uses O(V + E) time over discovered nodes and examined edges and O(V) queue and predecessor space. Materializing each evidence path adds time and output space proportional to its length. The traversal accepts multiple seeds so commit impact can reuse it when changed-symbol mapping is available.

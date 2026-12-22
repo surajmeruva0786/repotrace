@@ -72,3 +72,16 @@ Run `python -m pytest tests/test_graph.py tests/test_cli.py` to verify import re
 `repotrace index . --json` now includes `CALLS` edges alongside `IMPORTS` edges in schema version `1`. Filter `edges` by `kind` to inspect call relationships. Each call edge points from a caller symbol to a function and includes the call site and resolution method. The text report counts both edge kinds.
 
 Run `python -m pytest tests/test_graph.py tests/test_cli.py` to verify supported local and imported calls, exact source locations, and diagnostics for shadowed or unsupported bindings. See [direct call resolution](ARCHITECTURE.md#direct-call-resolution) for the implemented scope.
+
+## Day 5 dependency queries
+
+Run these examples from the RepoTrace checkout with the project virtual environment active.
+
+```sh
+repotrace dependencies . repotrace.cli.main --depth 2
+repotrace dependents . repotrace.indexer.index_repository --json
+```
+
+Queries accept a unique qualified name or an exact node ID from `index --json`. On ambiguity, the CLI exits `2` and lists candidate IDs and source locations on standard error. Unknown symbols and invalid depths also exit `2`. The depth defaults to `3`. A depth of `0` returns an empty successful query.
+
+Query JSON has `schema_version`, `complete`, `query`, `results`, and `diagnostics`. Each result includes the symbol, shortest distance, and ordered evidence edges. `dependents` shows evidence starting at the dependent, in the original edge direction. Partial scans keep the results they found and include the scan diagnostics. See [dependency traversal](ARCHITECTURE.md#dependency-traversal) for the path selection rules.

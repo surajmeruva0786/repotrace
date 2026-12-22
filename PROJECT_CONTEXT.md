@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** Day 4 is complete. `repotrace index` scans local Python repositories and exports a directed graph with source-backed `IMPORTS` and `CALLS` edges and diagnostics. See the [Day 4 checkpoint](ROADMAP.md#day-4-checkpoint).
+**Current status:** Day 5 is complete. RepoTrace indexes local Python repositories and provides depth-limited `dependencies` and `dependents` queries with shortest source-backed paths. See the [Day 5 checkpoint](ROADMAP.md#day-5-checkpoint).
 
 ---
 
@@ -2668,9 +2668,9 @@ Success is measured by correctness, explainability, performance, maintainability
 
 ## 40. Implementation handoff
 
-The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The package scaffold, local index, import graph, and direct call resolver passed their acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) defines the cases that later milestones will implement and verify.
+The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The package scaffold, local index, import graph, direct call resolver, and graph queries passed their acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) defines the cases that later milestones will implement and verify.
 
-Day 5 uses the [forward and reverse graph adjacency](ARCHITECTURE.md#import-resolution-and-dependency-graph) for depth-limited `dependencies` and `dependents` queries. Verify shortest distances, source evidence, and one result per reachable node on a cyclic fixture. Update the roadmap at each daily checkpoint.
+Day 6 reads two Git commit snapshots and maps changed Python lines to symbols in the matching snapshot. Verify a head insertion, a base-side deletion in a surviving function, a module-level edit, and a diagnostic for a removed definition. Comparing commits must leave the repository state untouched. Update the roadmap at each daily checkpoint.
 
 ### Initial planning requirements
 
