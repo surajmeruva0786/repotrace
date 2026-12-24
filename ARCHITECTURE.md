@@ -49,3 +49,9 @@ The search uses O(V + E) time over discovered nodes and examined edges and O(V) 
 `compare_commits` diffs decoded source lines and maps each removed line to the base AST and each added line to the head AST. The innermost definition owns a changed line, including decorator lines. The module owns lines outside definitions. Deleted lines in surviving definitions use the definition's stable head ID. Fully removed definitions retain their old source spans and receive diagnostics. Repeated names with ordinal-based IDs receive an ambiguity diagnostic when their changed lines cannot be matched reliably. [Changed-symbol mapper](src/repotrace/changes.py)
 
 Renames appear as a removal and an addition. Git tree and change metadata are capped at 24 MiB per command, and each Git command has a 30-second timeout. A decoded line diff is skipped above two million base-by-head line pairs per file or ten million per comparison. Skipped diffs add a `diff_limit` diagnostic and mark the comparison partial.
+
+## Commit impact
+
+`build_impact` builds the dependency graph from the parsed head snapshot. Changed head symbol IDs seed one reverse breadth-first traversal. Each reachable symbol appears once at its shortest distance to any seed. Distance one is direct impact. Longer paths are indirect. When paths tie, the stable seed and edge order selects the evidence path. [Impact report builder](src/repotrace/impact.py)
+
+Each result records the changed symbol at the end of its evidence path. The path retains the original edge direction, from dependent to dependency, with head-commit source locations. Removed symbols retain their base spans and appear alongside comparison diagnostics. The completeness flag includes source coverage and change-mapping limits.

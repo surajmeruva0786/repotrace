@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** Day 6 is complete. RepoTrace compares two Git commits and maps changed Python lines to stable symbols. See the [Day 6 checkpoint](ROADMAP.md#day-6-checkpoint).
+**Current status:** The Day 7 end-to-end milestone is complete. `repotrace impact` compares two Git commits and reports changed symbols and potentially affected dependents with source-backed paths. See the [Day 7 checkpoint](ROADMAP.md#day-7-checkpoint).
 
 ---
 
@@ -2668,9 +2668,9 @@ Success is measured by correctness, explainability, performance, maintainability
 
 ## 40. Implementation handoff
 
-The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The package scaffold, local index, import graph, direct call resolver, graph queries, and Git change mapper passed their acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) also provides the expected caller chain for impact analysis.
+The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The end-to-end impact CLI passed its acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) provides the expected caller chain for impact evaluation.
 
-Day 7 builds the graph from the parsed head snapshot and runs reverse traversal from the changed head symbols. Expose the results through `repotrace impact` in text and JSON. The integration fixture must show a changed leaf, direct and indirect callers, source-backed paths, and diagnostics for removals and skipped files. Update the roadmap at each daily checkpoint.
+Day 8 evaluates the controlled fixtures and runs the impact CLI on a pinned public repository. Record reproducible commands, commit IDs, hardware and versions, fixture scores, timings and counts, and at least one manually verified evidence path in `BENCHMARKS.md`. Update the roadmap at each daily checkpoint.
 
 ### Initial planning requirements
 

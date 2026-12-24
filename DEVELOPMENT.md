@@ -100,6 +100,19 @@ for issue in comparison.diagnostics:
     print(issue.path, issue.line, issue.reason)
 ```
 
-Line ranges are one-based and inclusive. `changed_symbols` uses head identities. `removed_symbols` records old symbol spans, and `head_index` is ready for graph construction. Moved paths appear as removal and addition. `complete` reports whether the comparison could cover the requested source. Day 7 exposes this API through the impact command. See [the snapshot architecture](ARCHITECTURE.md#git-snapshots-and-changed-symbols).
+Line ranges are one-based and inclusive. `changed_symbols` uses head identities. `removed_symbols` records old symbol spans, and `head_index` is ready for graph construction. Moved paths appear as removal and addition. `complete` reports whether the comparison could cover the requested source. See [the snapshot architecture](ARCHITECTURE.md#git-snapshots-and-changed-symbols).
 
 Run `python -m pytest tests/test_commit_changes.py` to exercise the two-commit fixture and verify that comparison reads only committed source and preserves the checkout and staging area.
+
+## Day 7 impact reports
+
+Compare two commit revisions from the repository root with the project environment active.
+
+```sh
+repotrace impact . --base HEAD~1 --head HEAD
+repotrace impact . --base HEAD~1 --head HEAD --depth 2 --json
+```
+
+The default depth is `3`. At depth `0`, the report still lists changes and diagnostics. JSON schema version `1` includes the resolved commit IDs, `depth`, `complete`, `changed_paths`, `changed_symbols`, `removed_symbols`, `affected_symbols`, and `diagnostics`. An affected entry carries the symbol, distance, direct or indirect classification, changed symbol ID, and ordered evidence edges. An empty complete report and a partial report both exit `0`. Invalid usage exits `2`, and a Git snapshot failure exits `1`. See [commit impact architecture](ARCHITECTURE.md#commit-impact).
+
+Run `python -m pytest tests/test_commit_changes.py -k impact` to verify text and JSON reports against the two-commit fixtures.

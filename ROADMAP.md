@@ -1,6 +1,6 @@
 # RepoTrace v0.1 ten-day delivery plan
 
-**Status** — Approved on December 19, 2026. Days 1–6 passed. The API maps changed Python lines between Git commits, and the CLI supports depth-limited dependency queries.
+**Status** — Approved on December 19, 2026. Days 1–7 passed. The end-to-end impact CLI is ready for fixture evaluation and a pinned public demonstration.
 
 **Schedule** — December 19–28, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan allocates 24 focused hours across the ten days. Days 1–3 are the eight-hour foundation milestone.
 
@@ -60,6 +60,12 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 - **Completed on December 24, 2026 IST.** Added bounded Git snapshot reads and changed-symbol mapping. The comparison returns resolved commit IDs, changed paths, line ranges from each snapshot, removal diagnostics, and the parsed head index.
 - **Verified.** Tests covered a head insertion, a deleted line in a surviving function, a module-level edit, a removed definition, and decorator evidence for a nested function. The fixture preserved HEAD, staging, and dirty working files. All 22 tests passed on Windows with Python 3.11.9. Implementation and verification took about six minutes.
 - **Ready for Day 7.** Connect changed head symbols to reverse traversal and add the text and JSON impact command. There are no open blockers.
+
+### Day 7 checkpoint
+
+- **Completed on December 24, 2026 IST.** Added `repotrace impact` in text and JSON. It builds the graph from the head commit and reports the shortest source-backed path from each affected symbol to a changed symbol.
+- **Verified.** The two-commit fixture showed a changed leaf, direct and indirect callers, exact call-site locations, a removed definition, and a skipped oversized source. Tests verified nearest-seed selection, depth limits, byte-identical JSON, and complete empty results. All 25 tests passed on Windows with Python 3.11.9. Implementation and verification took about three minutes.
+- **Ready for Day 8.** Evaluate fixture accuracy and run a pinned Requests demonstration. Record the methodology and results in `BENCHMARKS.md`. There are no open blockers.
 
 ## Technical design
 
