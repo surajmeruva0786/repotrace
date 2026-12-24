@@ -1,6 +1,6 @@
 # RepoTrace v0.1 ten-day delivery plan
 
-**Status** — Approved on December 19, 2026. Days 1–5 passed. The CLI supports depth-limited dependency queries with source evidence.
+**Status** — Approved on December 19, 2026. Days 1–6 passed. The API maps changed Python lines between Git commits, and the CLI supports depth-limited dependency queries.
 
 **Schedule** — December 19–28, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan allocates 24 focused hours across the ten days. Days 1–3 are the eight-hour foundation milestone.
 
@@ -54,6 +54,12 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 - **Completed on December 22, 2026 IST.** Added `dependencies` and `dependents` in text and JSON with depth-limited breadth-first traversal. The commands accept graph IDs or unique qualified names and report one shortest source-evidence path per result.
 - **Verified.** The cyclic fixture returned each expected result once and at the shortest distance in both directions. Tests checked depth limits, deterministic path selection, original edge direction in reverse evidence, ambiguous selectors, and partial scan diagnostics. All 18 tests passed on Windows with Python 3.11.9 and pytest 9.2.0. Implementation and verification took about three minutes.
 - **Ready for Day 6.** Read base and head Git snapshots and map changed Python lines to symbols. There are no open blockers.
+
+### Day 6 checkpoint
+
+- **Completed on December 24, 2026 IST.** Added bounded Git snapshot reads and changed-symbol mapping. The comparison returns resolved commit IDs, changed paths, line ranges from each snapshot, removal diagnostics, and the parsed head index.
+- **Verified.** Tests covered a head insertion, a deleted line in a surviving function, a module-level edit, a removed definition, and decorator evidence for a nested function. The fixture preserved HEAD, staging, and dirty working files. All 22 tests passed on Windows with Python 3.11.9. Implementation and verification took about six minutes.
+- **Ready for Day 7.** Connect changed head symbols to reverse traversal and add the text and JSON impact command. There are no open blockers.
 
 ## Technical design
 

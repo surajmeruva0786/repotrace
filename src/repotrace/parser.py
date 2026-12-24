@@ -84,13 +84,24 @@ def parse_module(
     path: str, data: bytes, qualified_name: str, import_name: str | None, is_package: bool
 ) -> tuple[ParsedModule | None, list[Diagnostic]]:
     """Parse source bytes without importing or executing the module."""
+    source = decode_source(path, data)
+    if isinstance(source, Diagnostic):
+        return None, [source]
+    return parse_source(path, source, qualified_name, import_name, is_package)
+
+
+def decode_source(path: str, data: bytes) -> str | Diagnostic:
     try:
         encoding, _ = tokenize.detect_encoding(BytesIO(data).readline)
         source = data.decode(encoding)
     except (SyntaxError, UnicodeError, LookupError) as error:
-        return None, [Diagnostic(path, "encoding_error", getattr(error, "lineno", None))]
+        return Diagnostic(path, "encoding_error", getattr(error, "lineno", None))
+    return source.replace("\r\n", "\n").replace("\r", "\n")
 
-    source = source.replace("\r\n", "\n").replace("\r", "\n")
+
+def parse_source(
+    path: str, source: str, qualified_name: str, import_name: str | None, is_package: bool
+) -> tuple[ParsedModule | None, list[Diagnostic]]:
     try:
         tree = ast.parse(source, filename=path, feature_version=(3, 11))
     except SyntaxError as error:

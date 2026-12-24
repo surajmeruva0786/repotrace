@@ -40,4 +40,12 @@ A `CALLS` edge points from the caller symbol to the target function. Evidence us
 
 Each visit keeps the first evidence edge that reached the node. The graph's stable edge order determines which shortest path wins when distances tie. Evidence retains original edge direction, so a dependency path runs from the queried symbol to the result, and a dependent path runs from the result to the queried symbol. Each edge includes its source path, line, column, and resolution method.
 
-The search uses O(V + E) time over discovered nodes and examined edges and O(V) queue and predecessor space. Materializing each evidence path adds time and output space proportional to its length. The traversal accepts multiple seeds so commit impact can reuse it when changed-symbol mapping is available.
+The search uses O(V + E) time over discovered nodes and examined edges and O(V) queue and predecessor space. Materializing each evidence path adds time and output space proportional to its length. The traversal accepts multiple seeds for commit impact.
+
+## Git snapshots and changed symbols
+
+`GitSnapshots` resolves both revisions to commit IDs, reads NUL-delimited paths and tree entries, and reads selected regular-file blobs by object ID in batches. Git commands use explicit arguments, timeouts, and output limits. Source bytes come from commit objects. The comparison reads the head sources for graph construction and parses changed paths from the base. Both sides use the scanner's file and byte limits. [Git snapshot reader](src/repotrace/git_snapshots.py) · [Git cat-file documentation](https://git-scm.com/docs/git-cat-file)
+
+`compare_commits` diffs decoded source lines and maps each removed line to the base AST and each added line to the head AST. The innermost definition owns a changed line, including decorator lines. The module owns lines outside definitions. Deleted lines in surviving definitions use the definition's stable head ID. Fully removed definitions retain their old source spans and receive diagnostics. Repeated names with ordinal-based IDs receive an ambiguity diagnostic when their changed lines cannot be matched reliably. [Changed-symbol mapper](src/repotrace/changes.py)
+
+Renames appear as a removal and an addition. Git tree and change metadata are capped at 24 MiB per command, and each Git command has a 30-second timeout. A decoded line diff is skipped above two million base-by-head line pairs per file or ten million per comparison. Skipped diffs add a `diff_limit` diagnostic and mark the comparison partial.

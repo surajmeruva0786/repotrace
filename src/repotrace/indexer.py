@@ -2,15 +2,18 @@
 
 import keyword
 from collections.abc import Iterable
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from repotrace.models import Diagnostic, ParsedModule, RepositoryIndex
 from repotrace.parser import parse_module
 from repotrace.scanner import ScanLimits, discover_sources, read_source
 
 
-def _module_name(path: Path, packages: set[Path]) -> tuple[str, str | None, bool]:
-    import_root = Path("src") if path.parts[0] == "src" and Path("src") not in packages else Path()
+def module_details(
+    path: PurePosixPath, packages: set[PurePosixPath]
+) -> tuple[str, str | None, bool]:
+    src = PurePosixPath("src")
+    import_root = src if path.parts[0] == "src" and src not in packages else PurePosixPath()
     relative = path.relative_to(import_root)
     is_package = path.name == "__init__.py"
     parts = relative.parent.parts if is_package else relative.with_suffix("").parts
@@ -45,7 +48,7 @@ def index_repository(
         raise NotADirectoryError(root)
 
     paths, diagnostics = discover_sources(root, limits, tuple(ignore_patterns))
-    packages = {path.parent for path in paths if path.name == "__init__.py"}
+    packages = {PurePosixPath(path.parent.as_posix()) for path in paths if path.name == "__init__.py"}
     modules: list[ParsedModule] = []
     remaining_bytes = limits.max_total_bytes
     for path in paths:
@@ -54,7 +57,7 @@ def index_repository(
             diagnostics.append(data)
             continue
         remaining_bytes -= len(data)
-        qualified_name, import_name, is_package = _module_name(path, packages)
+        qualified_name, import_name, is_package = module_details(PurePosixPath(path.as_posix()), packages)
         module, parse_diagnostics = parse_module(
             path.as_posix(), data, qualified_name, import_name, is_package
         )

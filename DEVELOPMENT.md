@@ -85,3 +85,21 @@ repotrace dependents . repotrace.indexer.index_repository --json
 Queries accept a unique qualified name or an exact node ID from `index --json`. On ambiguity, the CLI exits `2` and lists candidate IDs and source locations on standard error. Unknown symbols and invalid depths also exit `2`. The depth defaults to `3`. A depth of `0` returns an empty successful query.
 
 Query JSON has `schema_version`, `complete`, `query`, `results`, and `diagnostics`. Each result includes the symbol, shortest distance, and ordered evidence edges. `dependents` shows evidence starting at the dependent, in the original edge direction. Partial scans keep the results they found and include the scan diagnostics. See [dependency traversal](ARCHITECTURE.md#dependency-traversal) for the path selection rules.
+
+## Day 6 commit comparison
+
+Run this from a Git repository with at least two commits and the project virtual environment active.
+
+```python
+from repotrace.changes import compare_commits
+
+comparison = compare_commits(".", "HEAD~1", "HEAD")
+for change in comparison.changed_symbols:
+    print(change.symbol.qualified_name, change.base_lines, change.head_lines)
+for issue in comparison.diagnostics:
+    print(issue.path, issue.line, issue.reason)
+```
+
+Line ranges are one-based and inclusive. `changed_symbols` uses head identities. `removed_symbols` records old symbol spans, and `head_index` is ready for graph construction. Moved paths appear as removal and addition. `complete` reports whether the comparison could cover the requested source. Day 7 exposes this API through the impact command. See [the snapshot architecture](ARCHITECTURE.md#git-snapshots-and-changed-symbols).
+
+Run `python -m pytest tests/test_commit_changes.py` to exercise the two-commit fixture and verify that comparison reads only committed source and preserves the checkout and staging area.
