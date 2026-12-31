@@ -22,7 +22,7 @@ python3 -m venv .venv
 
 ## Day 1 package and CLI
 
-[`pyproject.toml`](pyproject.toml) builds `repotrace` from `src/repotrace/` with setuptools. It declares Python 3.11 or later, the development version `0.1.0.dev0`, and no runtime dependencies. The optional `test` extra installs pytest. [Python Packaging User Guide](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
+[`pyproject.toml`](pyproject.toml) builds `repotrace` from `src/repotrace/` with setuptools. It declares Python 3.11 or later and no runtime dependencies. The optional `test` extra installs pytest. [Python Packaging User Guide](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
 
 The editable install registers `repotrace` through [`repotrace.cli:main`](src/repotrace/cli.py). Running the command with no arguments or with `--help` prints help. `argparse` exits with code `2` for an unknown argument. See the [v0.1 CLI contract](ROADMAP.md#cli-contract) for the full planned command set.
 
@@ -126,3 +126,7 @@ Run `python benchmarks/evaluate_fixture.py` with the development environment act
 Build the wheel and run the example using a fresh virtual environment. The README includes the commands for PowerShell and Unix shells. [Wheel installation and quickstart](README.md#build-and-install-the-wheel)
 
 GitHub Actions builds a wheel for each Python version in the matrix, installs its `test` extra, runs the regression suite, and checks both call sites from the quickstart. Local Day 9 verification used Windows with Python 3.11.9 and 3.13.5. [CI workflow](.github/workflows/ci.yml)
+
+## Day 10 release candidate
+
+The candidate uses package version `0.1.0rc1`. Release verification covers a clean offline wheel install, the two-commit quickstart, JSON report fields, the automated suite, the annotated fixture, and the pinned Requests demo. [Verification results](ROADMAP.md#day-10-checkpoint) · [Release notes](CHANGELOG.md#v010rc1)

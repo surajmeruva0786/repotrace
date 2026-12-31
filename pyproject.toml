@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "repotrace"
-version = "0.1.0.dev0"
+version = "0.1.0rc1"
 description = "Static dependency and change impact analysis for Python repositories"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -19,7 +19,7 @@ Activate the environment with one of these commands.
 | macOS or Linux | `source .venv-wheel/bin/activate` |
 
 ```sh
-python -m pip install --no-index dist/repotrace-0.1.0.dev0-py3-none-any.whl
+python -m pip install --no-index dist/repotrace-0.1.0rc1-py3-none-any.whl
 repotrace --help
 ```
 

@@ -1,6 +1,6 @@
 # RepoTrace v0.1 ten-day delivery plan
 
-**Status** — Approved on December 19, 2026. Days 1–9 passed. The wheel and quickstart have been verified in clean environments.
+**Status** — Approved on December 19, 2026. Days 1–10 passed. The first v0.1.0 release candidate is `0.1.0rc1`.
 
 **Schedule** — December 19–28, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan allocates 24 focused hours across the ten days. Days 1–3 are the eight-hour foundation milestone.
 
@@ -78,6 +78,12 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 - **Completed on December 31, 2026 IST.** Added the wheel quickstart, two-commit example, supported-patterns guide, changelog, and GitHub Actions checks for Python 3.11 and 3.13. [Quickstart](README.md) · [Supported patterns](SUPPORTED_PATTERNS.md) · [Changelog](CHANGELOG.md)
 - **Verified.** Built `repotrace-0.1.0.dev0-py3-none-any.whl` and installed it offline into a fresh Python 3.11.9 environment. The README example reported the changed leaf and both caller distances with exact evidence in text and JSON. All 25 regression tests passed on Windows on Python 3.11.9 and on Python 3.13.5 with the wheel installed. Both GitHub Actions jobs passed on Ubuntu. [CI run](https://github.com/surajmeruva0786/repotrace/actions/runs/52962308182)
 - **Ready for Day 10.** Rerun the release checklist and pinned demo, resolve any blockers, and prepare the versioned release candidate and release notes.
+
+### Day 10 checkpoint
+
+- **Completed on December 31, 2026 IST.** Prepared the `0.1.0rc1` wheel and release notes. The wheel is built from `pyproject.toml` and the README installs the exact candidate version. [Release notes](CHANGELOG.md#v010rc1) · [Wheel quickstart](README.md#build-and-install-the-wheel)
+- **Verified.** A fresh Python 3.11.9 environment installed the wheel offline and reproduced the quickstart. All four CLI JSON commands matched their documented version 1 fields. The Windows regression suite passed all 25 tests with the candidate installed on Python 3.13.5.
+- **Reproduced.** The fixture matched the seven import edges, two call edges, and four affected symbols. The pinned Requests demo reported 23 potential dependents, including the verified `get → request` call. [Benchmark reproduction](BENCHMARKS.md)
 
 ## Technical design
 

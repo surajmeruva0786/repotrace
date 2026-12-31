@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** Day 9 is complete. RepoTrace builds an installable wheel, includes a verified two-commit quickstart, and has GitHub Actions checks for Python 3.11 and 3.13. See the [Day 9 checkpoint](ROADMAP.md#day-9-checkpoint).
+**Current status:** The ten-day implementation is complete and `0.1.0rc1` is prepared. The candidate passed the clean wheel quickstart, JSON checks, regression suite, and benchmark reproduction. See the [Day 10 checkpoint](ROADMAP.md#day-10-checkpoint).
 
 ---
 
@@ -2670,7 +2670,7 @@ Success is measured by correctness, explainability, performance, maintainability
 
 The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The end-to-end impact CLI passed its acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) provides the expected caller chain for impact evaluation.
 
-Day 10 reruns the release checklist, including the wheel install, README quickstart, regression tests, and pinned Requests demonstration. Resolve release blockers and prepare the versioned artifact and release notes when the checks pass. Record the result in the roadmap.
+The v0.1.0 release candidate and its verification results are recorded in the [Day 10 checkpoint](ROADMAP.md#day-10-checkpoint). The [release notes](CHANGELOG.md#v010rc1) summarize the supported CLI and analysis limits. The README records how to build and install the candidate wheel.
 
 ### Initial planning requirements
 
