@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6.2.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Build wheel
+        run: python -m pip wheel --no-deps --wheel-dir dist .
+      - name: Install wheel and run tests
+        run: |
+          wheel=(dist/*.whl)
+          python -m pip install "${wheel[0]}[test]"
+          python -m pip check
+          python -m pytest
+      - name: Run the README impact example
+        run: |
+          demo="$RUNNER_TEMP/impact-demo"
+          python examples/create_impact_demo.py "$demo"
+          repotrace impact "$demo" --base HEAD~1 --head HEAD > "$RUNNER_TEMP/impact.txt"
+          grep -F 'demo.api.handle --CALLS--> demo.service.process [demo/api.py:3:12]' "$RUNNER_TEMP/impact.txt"
+          grep -F 'demo.service.process --CALLS--> demo.leaf.compute [demo/service.py:3:12]' "$RUNNER_TEMP/impact.txt"
