@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** The Day 7 end-to-end milestone is complete. `repotrace impact` compares two Git commits and reports changed symbols and potentially affected dependents with source-backed paths. See the [Day 7 checkpoint](ROADMAP.md#day-7-checkpoint).
+**Current status:** Day 8 is complete. The impact CLI passed the annotated fixture evaluation and a pinned Requests demonstration. See the [benchmark results and reproduction commands](BENCHMARKS.md).
 
 ---
 
@@ -2670,7 +2670,7 @@ Success is measured by correctness, explainability, performance, maintainability
 
 The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The end-to-end impact CLI passed its acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) provides the expected caller chain for impact evaluation.
 
-Day 8 evaluates the controlled fixtures and runs the impact CLI on a pinned public repository. Record reproducible commands, commit IDs, hardware and versions, fixture scores, timings and counts, and at least one manually verified evidence path in `BENCHMARKS.md`. Update the roadmap at each daily checkpoint.
+Day 9 covers the README quickstart, supported patterns, changelog, wheel packaging, and CI. Install the wheel in a fresh environment and follow the quickstart through the impact fixture. Update the roadmap at each daily checkpoint.
 
 ### Initial planning requirements
 

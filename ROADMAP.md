@@ -1,6 +1,6 @@
 # RepoTrace v0.1 ten-day delivery plan
 
-**Status** — Approved on December 19, 2026. Days 1–7 passed. The end-to-end impact CLI is ready for fixture evaluation and a pinned public demonstration.
+**Status** — Approved on December 19, 2026. Days 1–8 passed. Fixture scores and the pinned Requests demonstration are recorded in [BENCHMARKS.md](BENCHMARKS.md).
 
 **Schedule** — December 19–28, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan allocates 24 focused hours across the ten days. Days 1–3 are the eight-hour foundation milestone.
 
@@ -66,6 +66,12 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 - **Completed on December 24, 2026 IST.** Added `repotrace impact` in text and JSON. It builds the graph from the head commit and reports the shortest source-backed path from each affected symbol to a changed symbol.
 - **Verified.** The two-commit fixture showed a changed leaf, direct and indirect callers, exact call-site locations, a removed definition, and a skipped oversized source. Tests verified nearest-seed selection, depth limits, byte-identical JSON, and complete empty results. All 25 tests passed on Windows with Python 3.11.9. Implementation and verification took about three minutes.
 - **Ready for Day 8.** Evaluate fixture accuracy and run a pinned Requests demonstration. Record the methodology and results in `BENCHMARKS.md`. There are no open blockers.
+
+### Day 8 checkpoint
+
+- **Completed on December 31, 2026 IST.** Added the annotated fixture evaluation and ran the installed CLI on a reproducible local commit based on Requests `v2.32.5`. [Benchmark methods and commands](BENCHMARKS.md)
+- **Verified.** The fixture matched all seven import edges, two call edges, and four affected symbols. The Requests run found 23 potential dependents. The `get → request` call was verified against the demo head. All 25 regression tests passed.
+- **Ready for Day 9.** Write the quickstart, supported patterns, and changelog. Add CI and verify a clean wheel install.
 
 ## Technical design
 

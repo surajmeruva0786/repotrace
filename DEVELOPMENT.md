@@ -116,3 +116,7 @@ repotrace impact . --base HEAD~1 --head HEAD --depth 2 --json
 The default depth is `3`. At depth `0`, the report still lists changes and diagnostics. JSON schema version `1` includes the resolved commit IDs, `depth`, `complete`, `changed_paths`, `changed_symbols`, `removed_symbols`, `affected_symbols`, and `diagnostics`. An affected entry carries the symbol, distance, direct or indirect classification, changed symbol ID, and ordered evidence edges. An empty complete report and a partial report both exit `0`. Invalid usage exits `2`, and a Git snapshot failure exits `1`. See [commit impact architecture](ARCHITECTURE.md#commit-impact).
 
 Run `python -m pytest tests/test_commit_changes.py -k impact` to verify text and JSON reports against the two-commit fixtures.
+
+## Day 8 benchmarks
+
+Run `python benchmarks/evaluate_fixture.py` with the development environment active to regenerate the annotated fixture scores. The pinned Requests setup, exact commit IDs, measurement commands, and results are in [BENCHMARKS.md](BENCHMARKS.md).
