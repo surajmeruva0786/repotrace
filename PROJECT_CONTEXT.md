@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** Day 8 is complete. The impact CLI passed the annotated fixture evaluation and a pinned Requests demonstration. See the [benchmark results and reproduction commands](BENCHMARKS.md).
+**Current status:** Day 9 is complete. RepoTrace builds an installable wheel, includes a verified two-commit quickstart, and has GitHub Actions checks for Python 3.11 and 3.13. See the [Day 9 checkpoint](ROADMAP.md#day-9-checkpoint).
 
 ---
 
@@ -2670,7 +2670,7 @@ Success is measured by correctness, explainability, performance, maintainability
 
 The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The end-to-end impact CLI passed its acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) provides the expected caller chain for impact evaluation.
 
-Day 9 covers the README quickstart, supported patterns, changelog, wheel packaging, and CI. Install the wheel in a fresh environment and follow the quickstart through the impact fixture. Update the roadmap at each daily checkpoint.
+Day 10 reruns the release checklist, including the wheel install, README quickstart, regression tests, and pinned Requests demonstration. Resolve release blockers and prepare the versioned artifact and release notes when the checks pass. Record the result in the roadmap.
 
 ### Initial planning requirements
 

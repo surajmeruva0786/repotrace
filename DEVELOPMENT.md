@@ -120,3 +120,9 @@ Run `python -m pytest tests/test_commit_changes.py -k impact` to verify text and
 ## Day 8 benchmarks
 
 Run `python benchmarks/evaluate_fixture.py` with the development environment active to regenerate the annotated fixture scores. The pinned Requests setup, exact commit IDs, measurement commands, and results are in [BENCHMARKS.md](BENCHMARKS.md).
+
+## Day 9 wheel verification
+
+Build the wheel and run the example using a fresh virtual environment. The README includes the commands for PowerShell and Unix shells. [Wheel installation and quickstart](README.md#build-and-install-the-wheel)
+
+GitHub Actions builds a wheel for each Python version in the matrix, installs its `test` extra, runs the regression suite, and checks both call sites from the quickstart. Local Day 9 verification used Windows with Python 3.11.9 and 3.13.5. [CI workflow](.github/workflows/ci.yml)

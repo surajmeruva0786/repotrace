@@ -1,6 +1,6 @@
 # RepoTrace v0.1 ten-day delivery plan
 
-**Status** — Approved on December 19, 2026. Days 1–8 passed. Fixture scores and the pinned Requests demonstration are recorded in [BENCHMARKS.md](BENCHMARKS.md).
+**Status** — Approved on December 19, 2026. Days 1–9 passed. The wheel and quickstart have been verified in clean environments.
 
 **Schedule** — December 19–28, 2026, inclusive, in India Standard Time. Each row is due by the end of its listed date. The plan allocates 24 focused hours across the ten days. Days 1–3 are the eight-hour foundation milestone.
 
@@ -72,6 +72,12 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 - **Completed on December 31, 2026 IST.** Added the annotated fixture evaluation and ran the installed CLI on a reproducible local commit based on Requests `v2.32.5`. [Benchmark methods and commands](BENCHMARKS.md)
 - **Verified.** The fixture matched all seven import edges, two call edges, and four affected symbols. The Requests run found 23 potential dependents. The `get → request` call was verified against the demo head. All 25 regression tests passed.
 - **Ready for Day 9.** Write the quickstart, supported patterns, and changelog. Add CI and verify a clean wheel install.
+
+### Day 9 checkpoint
+
+- **Completed on December 31, 2026 IST.** Added the wheel quickstart, two-commit example, supported-patterns guide, changelog, and GitHub Actions checks for Python 3.11 and 3.13. [Quickstart](README.md) · [Supported patterns](SUPPORTED_PATTERNS.md) · [Changelog](CHANGELOG.md)
+- **Verified.** Built `repotrace-0.1.0.dev0-py3-none-any.whl` and installed it offline into a fresh Python 3.11.9 environment. The README example reported the changed leaf and both caller distances with exact evidence in text and JSON. All 25 regression tests passed on Windows on Python 3.11.9 and on Python 3.13.5 with the wheel installed. Both GitHub Actions jobs passed on Ubuntu. [CI run](https://github.com/surajmeruva0786/repotrace/actions/runs/52962308182)
+- **Ready for Day 10.** Rerun the release checklist and pinned demo, resolve any blockers, and prepare the versioned release candidate and release notes.
 
 ## Technical design
 
