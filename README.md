@@ -44,6 +44,19 @@ demo.service.process --CALLS--> demo.leaf.compute [demo/service.py:3:12]
 
 The report also includes module-level dependents through imports. For another fixture run, pass a new directory to the example script.
 
+## Local impact workspace
+
+From the source checkout, build the React frontend and launch the optional web service for the same two-commit example. Use Node.js 22.12 or newer and the active Python environment.
+
+```sh
+python -m pip install -e ".[web]"
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -m repotrace.web .venv-wheel/impact-demo
+```
+
+Open [the local workspace](http://127.0.0.1:8765), compare `HEAD~1` with `HEAD`, and select `demo.api.handle` to inspect both call sites. Pass another repository directory to open that repository, or use `--port` if the default port is busy. See the [web development guide](DEVELOPMENT.md#local-impact-workspace).
+
 ## Commands
 
 ```text

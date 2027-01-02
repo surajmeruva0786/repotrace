@@ -55,3 +55,9 @@ Renames appear as a removal and an addition. Git tree and change metadata are ca
 `build_impact` builds the dependency graph from the parsed head snapshot. Changed head symbol IDs seed one reverse breadth-first traversal. Each reachable symbol appears once at its shortest distance to any seed. Distance one is direct impact. Longer paths are indirect. When paths tie, the stable seed and edge order selects the evidence path. [Impact report builder](src/repotrace/impact.py)
 
 Each result records the changed symbol at the end of its evidence path. The path retains the original edge direction, from dependent to dependency, with head-commit source locations. Removed symbols retain their base spans and appear alongside comparison diagnostics. The completeness flag includes source coverage and change-mapping limits.
+
+## Local impact workspace
+
+The React and TypeScript workspace is built with Vite and served by an optional FastAPI adapter. The launcher binds to `127.0.0.1` and fixes the repository at startup. The host check accepts loopback names, and the comparison route checks supplied browser origins against the request origin. Requests supply commit revisions and depth. [Local adapter](src/repotrace/web.py)
+
+`GET /api/repository` returns the display name. `POST /api/impact` calls the shared commit comparison and impact functions. Its response carries the CLI's version 1 JSON report in `report` and a lookup of evidence node IDs to qualified names in `labels`. The UI filters report rows and renders the engine's ordered evidence with file, line, and column. [Workspace source](frontend/src/main.tsx)

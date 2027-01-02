@@ -87,6 +87,12 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 
 ## Technical design
 
+### Post-v0.1 local workspace
+
+- **Commit comparison and evidence view complete.** The React workspace compares two commits through an optional loopback FastAPI service and displays searchable changed and affected symbols with source evidence.
+- **Verified.** The browser API report matched the CLI quickstart JSON. Edge reproduced the changed leaf, both caller distances, and exact call sites. Filtering, invalid revisions, and the mobile layout passed. The production frontend built successfully and all 25 Python regression tests passed. [Workspace quickstart](README.md#local-impact-workspace)
+- **Next frontend milestone.** Add the focused interactive graph for the selected evidence path.
+
 ### Parsing and resolution
 
 - Use Python 3.11 grammar as the v0.1 input baseline and test the CLI on Python 3.11 and one newer runtime. `ast` gives structured definitions and source spans with no runtime dependency. Name binding and imports still require an explicit resolver. Grammar and supported dependency patterns are documented separately. [Python AST reference](https://docs.python.org/3.11/library/ast.html)

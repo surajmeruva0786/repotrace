@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** The ten-day implementation is complete and `0.1.0rc1` is prepared. The candidate passed the clean wheel quickstart, JSON checks, regression suite, and benchmark reproduction. See the [Day 10 checkpoint](ROADMAP.md#day-10-checkpoint).
+**Current status:** The `v0.1.0rc1` pre-release is live. The first local frontend milestone is complete. Users can compare two commits and inspect source-backed impact paths in a browser. [GitHub pre-release](https://github.com/surajmeruva0786/repotrace/releases/tag/v0.1.0rc1) · [Local workspace checkpoint](ROADMAP.md#post-v01-local-workspace)
 
 ---
 
@@ -2670,7 +2670,7 @@ Success is measured by correctness, explainability, performance, maintainability
 
 The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The end-to-end impact CLI passed its acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) provides the expected caller chain for impact evaluation.
 
-The v0.1.0 release candidate and its verification results are recorded in the [Day 10 checkpoint](ROADMAP.md#day-10-checkpoint). The [release notes](CHANGELOG.md#v010rc1) summarize the supported CLI and analysis limits. The README records how to build and install the candidate wheel.
+The local workspace now compares base and head revisions and shows changed symbols, direct and indirect dependents, source locations, and diagnostics. It passed comparison against the CLI quickstart. The next approved frontend milestone is a focused interactive graph for the selected evidence path. [Workspace quickstart](README.md#local-impact-workspace)
 
 ### Initial planning requirements
 

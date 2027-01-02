@@ -130,3 +130,11 @@ GitHub Actions builds a wheel for each Python version in the matrix, installs it
 ## Day 10 release candidate
 
 The candidate uses package version `0.1.0rc1`. Release verification covers a clean offline wheel install, the two-commit quickstart, JSON report fields, the automated suite, the annotated fixture, and the pinned Requests demo. [Verification results](ROADMAP.md#day-10-checkpoint) · [Release notes](CHANGELOG.md#v010rc1)
+
+## Local impact workspace
+
+Install the `web` extra in the development environment, then use `npm --prefix frontend ci` and `npm --prefix frontend run build` from the checkout. The build type-checks the TypeScript source and emits static files under `frontend/dist`. Use `python -m repotrace.web REPO` to serve the build and compare the selected repository at `http://127.0.0.1:8765`. Use `--frontend` to supply a different build directory or `--port` to select another loopback port.
+
+For the browser acceptance check, create the README fixture and compare `HEAD~1` with `HEAD` at depth 3. Check `demo.leaf.compute` in Changed, `demo.service.process` at distance 1, and `demo.api.handle` at distance 2. The indirect evidence should show `demo/api.py:3:12` followed by `demo/service.py:3:12`. The API's `report` field matches `repotrace impact REPO --base HEAD~1 --head HEAD --json`. [Wheel quickstart and workspace commands](README.md#local-impact-workspace)
+
+The workspace accepts depths from 0 through 10. Start a new service invocation to select a different repository.
