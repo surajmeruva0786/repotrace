@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowDown, ArrowRight, CircleDot, FileCode2, GitCommitHorizontal } from "lucide-react";
+import NearbyDependencies from "./NearbyDependencies";
 
 export type Edge = {
   source_id: string;
@@ -16,6 +17,7 @@ type Props = {
   edges: Edge[];
   labels: Record<string, string>;
   origin: "direct" | "indirect";
+  head: string;
   onInspectSymbol: (id: string) => void;
 };
 
@@ -23,7 +25,7 @@ function location(edge: Edge) {
   return `${edge.path}:${edge.line}:${edge.column}`;
 }
 
-export default function EvidenceGraph({ edges, labels, origin, onInspectSymbol }: Props) {
+export default function EvidenceGraph({ edges, labels, origin, head, onInspectSymbol }: Props) {
   const [selected, setSelected] = useState<Selection>({ kind: "node", index: 0 });
   const last = edges.at(-1);
   if (!last) return <p className="graph-empty">No source-backed path is available.</p>;
@@ -91,6 +93,9 @@ export default function EvidenceGraph({ edges, labels, origin, onInspectSymbol }
           </>
         )}
       </div>
+      {selected.kind === "node" && (
+        <NearbyDependencies key={nodeId} head={head} nodeId={nodeId} nodeName={labels[nodeId]} pathIds={nodeIds} />
+      )}
     </section>
   );
 }

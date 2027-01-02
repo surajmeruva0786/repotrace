@@ -10,9 +10,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from repotrace.changes import compare_commits
+from repotrace.changes import compare_commits, index_commit
 from repotrace.git_snapshots import GitSnapshotError
+from repotrace.graph import build_graph
 from repotrace.impact import build_impact
+from repotrace.traversal import traverse
 
 Revision = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=256)]
 
@@ -21,6 +23,17 @@ class Comparison(BaseModel, extra="forbid"):
     base: Revision
     head: Revision
     depth: int = Field(default=3, ge=0, le=10)
+
+
+class Neighborhood(BaseModel, extra="forbid"):
+    head: str = Field(pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+    symbol_id: str = Field(min_length=1)
+
+
+def require_local_origin(request: Request) -> None:
+    origin = request.headers.get("origin")
+    if origin and origin != str(request.base_url).rstrip("/"):
+        raise HTTPException(403, "Use the local RepoTrace workspace.")
 
 
 def create_app(repository: Path, frontend: Path) -> FastAPI:
@@ -33,9 +46,7 @@ def create_app(repository: Path, frontend: Path) -> FastAPI:
 
     @app.post("/api/impact")
     def impact(comparison: Comparison, request: Request) -> dict[str, object]:
-        origin = request.headers.get("origin")
-        if origin and origin != str(request.base_url).rstrip("/"):
-            raise HTTPException(403, "Open the comparison from the local RepoTrace workspace.")
+        require_local_origin(request)
         try:
             changes = compare_commits(repository, comparison.base, comparison.head)
         except (GitSnapshotError, OSError) as error:
@@ -53,6 +64,23 @@ def create_app(repository: Path, frontend: Path) -> FastAPI:
             "report": impact_report.to_report(),
             "labels": {node_id: impact_report.graph.nodes[node_id].qualified_name
                        for node_id in sorted(evidence_ids)},
+        }
+
+    @app.post("/api/neighborhood")
+    def neighborhood(selection: Neighborhood, request: Request) -> dict[str, object]:
+        require_local_origin(request)
+        try:
+            graph = build_graph(index_commit(repository, selection.head))
+        except (GitSnapshotError, OSError) as error:
+            raise HTTPException(422, "Git could not read the comparison's head commit.") from error
+        if selection.symbol_id not in graph.nodes:
+            raise HTTPException(404, "The selected symbol is unavailable in the head snapshot.")
+        seeds = (selection.symbol_id,)
+        return {
+            "head_commit": selection.head,
+            "complete": graph.complete,
+            "dependencies": [match.to_report(graph) for match in traverse(graph, seeds, 1)],
+            "dependents": [match.to_report(graph) for match in traverse(graph, seeds, 1, reverse=True)],
         }
 
     app.mount("/", StaticFiles(directory=frontend, html=True), name="workspace")

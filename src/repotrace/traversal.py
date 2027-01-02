@@ -2,7 +2,7 @@
 
 from collections import deque
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 from repotrace.graph import DependencyGraph
 from repotrace.models import Edge
@@ -13,6 +13,13 @@ class ReachableSymbol:
     node_id: str
     distance: int
     evidence: tuple[Edge, ...]
+
+    def to_report(self, graph: DependencyGraph) -> dict[str, object]:
+        return {
+            "symbol": asdict(graph.nodes[self.node_id]),
+            "distance": self.distance,
+            "evidence": [asdict(edge) for edge in self.evidence],
+        }
 
 
 def traverse(

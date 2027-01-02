@@ -14,7 +14,7 @@
 
 **Organization:** Orbis Systems
 
-**Current status:** The `v0.1.0rc1` pre-release is live. The local frontend supports commit comparison and an interactive graph for a selected source-backed impact path. [GitHub pre-release](https://github.com/surajmeruva0786/repotrace/releases/tag/v0.1.0rc1) · [Local workspace checkpoint](ROADMAP.md#post-v01-local-workspace)
+**Current status:** The `v0.1.0rc1` pre-release is live. The local frontend supports commit comparison, interactive impact paths, and one-hop expansion around a selected symbol. [GitHub pre-release](https://github.com/surajmeruva0786/repotrace/releases/tag/v0.1.0rc1) · [Local workspace checkpoint](ROADMAP.md#post-v01-local-workspace)
 
 ---
 
@@ -2670,7 +2670,7 @@ Success is measured by correctness, explainability, performance, maintainability
 
 The [v0.1 technical plan and ten-day schedule](ROADMAP.md) were approved on December 19, 2026. The end-to-end impact CLI passed its acceptance checks. The [two-commit fixture design](ROADMAP.md#two-commit-fixture-design) provides the expected caller chain for impact evaluation.
 
-The local workspace compares base and head revisions and shows changed symbols, direct and indirect dependents, source locations, and diagnostics. Its focused evidence graph lets users inspect edges and navigate to symbols along the selected path. Both milestones passed verification against the CLI quickstart. [Workspace quickstart](README.md#local-impact-workspace)
+The local workspace compares base and head revisions and shows changed symbols, direct and indirect dependents, source locations, and diagnostics. Users can inspect the selected evidence path and expand its nodes to see incoming and outgoing one-hop edges from the comparison's head commit. The workspace and expansion passed verification against the CLI quickstart. [Workspace quickstart](README.md#local-impact-workspace)
 
 ### Initial planning requirements
 

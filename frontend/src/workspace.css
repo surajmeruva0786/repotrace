@@ -131,6 +131,30 @@ h3 { font-size: 13px; font-weight: 680; display: flex; align-items: center; just
 .graph-endpoints svg { color: #b9a7e9; }
 .inspect-symbol { display: flex; align-items: center; gap: 6px; padding: 3px 0; background: transparent; border: 0; color: #d0bdff; font-size: 12px; }
 .inspect-symbol:hover { text-decoration: underline; }
+.neighborhood { margin-top: 10px; border: 1px solid #323448; border-radius: 7px; background: #151722; }
+.neighborhood-toggle { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 7px; background: transparent; color: #d0bdff; text-align: left; font-size: 12px; font-weight: 680; }
+.neighborhood-toggle:hover { background: #242036; }
+.neighborhood-toggle[aria-expanded=false] svg { transform: rotate(-90deg); }
+.neighbor-content { padding: 0 10px 9px; }
+.neighbor-content .error { margin: 6px 0; }
+.neighbor-branch + .neighbor-branch { margin-top: 11px; }
+.neighbor-branch h4 { display: flex; justify-content: space-between; margin: 5px 0; font-size: 12px; }
+.neighbor-branch h4 span, .neighbor-empty { color: var(--muted); font-size: 11px; }
+.neighbor-coverage { margin: 3px 0 9px; color: #ffc888; font-size: 11px; }
+.neighbor-branch ul { list-style: none; margin: 0; padding: 0; }
+.neighbor + .neighbor, .neighbor-branch li + li { margin-top: 4px; }
+.neighbor { border: 1px solid #323448; border-radius: 5px; background: #1c1d2b; }
+.neighbor summary { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 34px; padding: 6px; cursor: pointer; }
+.neighbor summary:hover { background: #252138; }
+.neighbor summary code { flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; font-size: 11px; }
+.neighbor summary > svg { color: #b9a7e9; }
+.neighbor[open] .neighbor-chevron { transform: rotate(180deg); }
+.relationship, .on-path { font: 10px var(--mono); white-space: nowrap; }
+.relationship.call { color: #d2bcff; }
+.relationship.import { color: #9ae8d0; }
+.on-path { color: var(--muted); }
+.neighbor-evidence { display: grid; gap: 5px; margin: 0 7px; padding: 7px 0; border-top: 1px solid #323448; font-size: 11px; }
+.neighbor-evidence code { overflow-wrap: anywhere; }
 .change-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 9px 0; color: var(--muted); font-size: 13px; }
 .change-line code { margin-left: 4px; color: #d2bcff; }
 .diagnostics { margin-top: 16px; }

@@ -86,7 +86,7 @@ function Evidence({ result, comparison, onInspectSymbol }: {
       ) : (
         <EvidenceGraph key={symbol.id}
           edges={result.affected.evidence} labels={comparison.labels}
-          origin={result.type} onInspectSymbol={onInspectSymbol} />
+          origin={result.type} head={comparison.report.head_commit} onInspectSymbol={onInspectSymbol} />
       )}
     </div>
   );

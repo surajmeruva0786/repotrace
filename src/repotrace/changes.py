@@ -118,6 +118,14 @@ def _owners(module: ParsedModule, ranges: Iterable[range]) -> Iterator[tuple[int
             yield line, symbol
 
 
+def index_commit(repository: str | Path, revision: str) -> RepositoryIndex:
+    """Index tracked Python files from one commit using the comparison scan limits."""
+    git = GitSnapshots(repository)
+    commit = git.commit(revision)
+    index, _ = _snapshot(git, git.tree(commit), set(), ScanLimits(), (), head=True)
+    return index
+
+
 def _ranges(lines: list[int]) -> tuple[LineRange, ...]:
     result: list[LineRange] = []
     for line in lines:

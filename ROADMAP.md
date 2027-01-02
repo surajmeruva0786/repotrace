@@ -93,6 +93,8 @@ See [development setup](DEVELOPMENT.md) for editable installation and smoke-test
 - **Verified.** The browser API report matched the CLI quickstart JSON. Edge reproduced the changed leaf, both caller distances, and exact call sites. Filtering, invalid revisions, and the mobile layout passed. The production frontend built successfully and all 25 Python regression tests passed. [Workspace quickstart](README.md#local-impact-workspace)
 - **Focused evidence graph complete.** The selected result shows a directed path with interactive symbol nodes and `CALLS` or `IMPORTS` edges. The corresponding result or changed lines can be opened from the path.
 - **Graph verified.** Every quickstart path matched CLI node order, edge direction and type, and exact source locations. The production build and Edge checks passed for keyboard selection, symbol navigation, the existing comparison workflow, and mobile layout. [Graph acceptance steps](DEVELOPMENT.md#evidence-graph-acceptance)
+- **Nearby dependency expansion complete.** A selected graph node can show its incoming and outgoing neighbors with one-hop evidence from the comparison's head commit.
+- **Expansion verified.** Edge matched both CLI depth-1 queries for all three nodes on the quickstart call path. The test edited the checkout and confirmed the workspace still used the committed source. The frontend build and all 25 Python tests passed. [Expansion acceptance steps](DEVELOPMENT.md#nearby-dependency-acceptance)
 
 ### Parsing and resolution
 

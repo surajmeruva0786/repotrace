@@ -142,3 +142,16 @@ The workspace accepts depths from 0 through 10. Start a new service invocation t
 ### Evidence graph acceptance
 
 Select `demo.api.handle` and confirm the graph shows `demo.api.handle → demo.service.process → demo.leaf.compute`. Use Enter on each `CALLS` edge and check the source locations against the CLI evidence. Select `demo.api` to verify the two `IMPORTS` edges as well. Use **Inspect symbol** on the intermediate node to open its one-edge path, then use it on the changed leaf to open the changed-line view.
+
+### Nearby dependency acceptance
+
+In the graph for `demo.api.handle`, select the intermediate node `demo.service.process` and expand its nearby dependencies. The outgoing branch shows `demo.leaf.compute` at `demo/service.py:3:12`. The incoming branch shows `demo.api.handle` at `demo/api.py:3:12`. Open each row to inspect its evidence.
+
+With the fixture checked out at the comparison's head, these CLI queries return the matching one-hop results.
+
+```sh
+repotrace dependencies .venv-wheel/impact-demo demo.service.process --depth 1 --json
+repotrace dependents .venv-wheel/impact-demo demo.service.process --depth 1 --json
+```
+
+The workspace keeps each expansion pinned to the reported head commit. Working-tree edits can change what the standalone CLI queries see.

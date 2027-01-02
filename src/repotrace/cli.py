@@ -64,11 +64,7 @@ def _query(graph: DependencyGraph, args: argparse.Namespace) -> int:
             "schema_version": 1,
             "complete": graph.complete,
             "query": {"command": args.command, "symbol": asdict(seed), "depth": args.depth},
-            "results": [
-                {"symbol": asdict(graph.nodes[match.node_id]), "distance": match.distance,
-                 "evidence": [asdict(edge) for edge in match.evidence]}
-                for match in matches
-            ],
+            "results": [match.to_report(graph) for match in matches],
             "diagnostics": [asdict(item) for item in graph.diagnostics],
         }
         print(json.dumps(report, indent=2))
