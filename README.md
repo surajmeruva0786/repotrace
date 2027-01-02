@@ -55,7 +55,7 @@ npm --prefix frontend run build
 python -m repotrace.web .venv-wheel/impact-demo
 ```
 
-Open [the local workspace](http://127.0.0.1:8765), compare `HEAD~1` with `HEAD`, and select `demo.api.handle` to inspect both call sites. Pass another repository directory to open that repository, or use `--port` if the default port is busy. See the [web development guide](DEVELOPMENT.md#local-impact-workspace).
+Open the local workspace, compare `HEAD~1` with `HEAD`, and select `demo.api.handle`. In the evidence graph, select an arrow label to inspect its source location or a symbol node to follow that symbol in the results. Pass another repository directory to open that repository, or use `--port` if the default port is busy. [Local workspace](http://127.0.0.1:8765) · [Web development guide](DEVELOPMENT.md#local-impact-workspace)
 
 ## Commands
 

@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Activity, AlertTriangle, ArrowDown, ArrowRight, Braces, ChevronRight, CircleDot,
+  Activity, AlertTriangle, ArrowRight, Braces, ChevronRight,
   Code2, FileCode2, FolderGit2, GitBranch, GitCompareArrows, GitCommitHorizontal,
   Layers3, LoaderCircle, Search, Terminal, Waypoints,
 } from "lucide-react";
+import EvidenceGraph from "./EvidenceGraph";
+import type { Edge } from "./EvidenceGraph";
 import "./workspace.css";
 
 type SymbolRecord = {
@@ -18,7 +20,6 @@ type SymbolRecord = {
 };
 type LineRange = { start_line: number; end_line: number };
 type Change = { symbol: SymbolRecord; base_lines: LineRange[]; head_lines: LineRange[] };
-type Edge = { source_id: string; target_id: string; kind: string; path: string; line: number; column: number };
 type Affected = { symbol: SymbolRecord; classification: "direct" | "indirect"; distance: number; evidence: Edge[] };
 type Diagnostic = { path: string; reason: string; line: number | null; reference: string | null };
 type Report = {
@@ -53,7 +54,11 @@ function rangeLabel(range: LineRange) {
   return range.start_line === range.end_line ? String(range.start_line) : `${range.start_line}–${range.end_line}`;
 }
 
-function Evidence({ result, comparison }: { result: Result | undefined; comparison: Comparison }) {
+function Evidence({ result, comparison, onInspectSymbol }: {
+  result: Result | undefined;
+  comparison: Comparison;
+  onInspectSymbol: (id: string) => void;
+}) {
   if (!result) {
     return <div className="blank"><Waypoints size={25} /><p>Select a symbol to inspect its evidence.</p></div>;
   }
@@ -79,27 +84,9 @@ function Evidence({ result, comparison }: { result: Result | undefined; comparis
           ))}
         </div>
       ) : (
-        <div className="path-panel">
-          <h3>Shortest path <span>{result.affected.distance} {result.affected.distance === 1 ? "edge" : "edges"}</span></h3>
-          <ol className="path-list">
-            {result.affected.evidence.map((edge, index) => (
-              <li key={index}>
-                <div className="path-node"><CircleDot size={15} /> <code>{comparison.labels[edge.source_id]}</code></div>
-                <div className="path-edge">
-                  <ArrowDown size={15} aria-hidden="true" />
-                  <div><span className="edge-kind">{edge.kind}</span>
-                    <Location>{`${edge.path}:${edge.line}:${edge.column}`}</Location>
-                  </div>
-                </div>
-              </li>
-            ))}
-            <li className="path-node path-target">
-              <GitCommitHorizontal size={15} />
-              <code>{comparison.labels[result.affected.evidence.at(-1)!.target_id]}</code>
-              <span className="pill changed">Changed</span>
-            </li>
-          </ol>
-        </div>
+        <EvidenceGraph key={symbol.id}
+          edges={result.affected.evidence} labels={comparison.labels}
+          origin={result.type} onInspectSymbol={onInspectSymbol} />
       )}
     </div>
   );
@@ -116,6 +103,16 @@ function Workspace() {
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState("");
+  const symbolList = useRef<HTMLUListElement>(null);
+
+  function inspectSymbol(id: string) {
+    setFilter("all");
+    setSearch("");
+    setSelected(id);
+    requestAnimationFrame(() => {
+      symbolList.current?.querySelector<HTMLButtonElement>(`[data-symbol="${CSS.escape(id)}"]`)?.focus();
+    });
+  }
 
   useEffect(() => {
     fetch("/api/repository")
@@ -229,10 +226,11 @@ function Workspace() {
                   </div>
                   <label className="field search"><Search size={15} /><input aria-label="Search symbols" placeholder="Search symbols or files" value={search} onChange={(e) => setSearch(e.target.value)} /></label>
                 </div>
-                <ul className="symbol-list">
+                <ul className="symbol-list" ref={symbolList}>
                   {matches.map((item) => {
                     const symbol = symbolOf(item);
-                    return <li key={symbol.id}><button type="button" aria-pressed={active === item} onClick={() => setSelected(symbol.id)}>
+                    return <li key={symbol.id}><button type="button" data-symbol={symbol.id}
+                      aria-pressed={active === item} onClick={() => setSelected(symbol.id)}>
                       <Code2 size={16} className="symbol-icon" />
                       <span className="row-name"><strong>{symbol.qualified_name}</strong><small>{symbol.path}:{symbol.start_line}</small></span>
                       <span className={`pill ${item.type}`}>{item.type}</span>
@@ -244,7 +242,8 @@ function Workspace() {
               </section>
               <section className="panel evidence-panel" aria-labelledby="evidence-heading">
                 <div className="panel-title"><h2 id="evidence-heading"><Waypoints size={18} /> Source evidence</h2></div>
-                <Evidence result={active} comparison={comparison} />
+                <Evidence key={`${report.base_commit}:${report.head_commit}:${report.depth}`}
+                  result={active} comparison={comparison} onInspectSymbol={inspectSymbol} />
               </section>
             </div>
             {(report.diagnostics.length > 0 || report.removed_symbols.length > 0) && (

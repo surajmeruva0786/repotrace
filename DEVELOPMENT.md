@@ -138,3 +138,7 @@ Install the `web` extra in the development environment, then use `npm --prefix f
 For the browser acceptance check, create the README fixture and compare `HEAD~1` with `HEAD` at depth 3. Check `demo.leaf.compute` in Changed, `demo.service.process` at distance 1, and `demo.api.handle` at distance 2. The indirect evidence should show `demo/api.py:3:12` followed by `demo/service.py:3:12`. The API's `report` field matches `repotrace impact REPO --base HEAD~1 --head HEAD --json`. [Wheel quickstart and workspace commands](README.md#local-impact-workspace)
 
 The workspace accepts depths from 0 through 10. Start a new service invocation to select a different repository.
+
+### Evidence graph acceptance
+
+Select `demo.api.handle` and confirm the graph shows `demo.api.handle → demo.service.process → demo.leaf.compute`. Use Enter on each `CALLS` edge and check the source locations against the CLI evidence. Select `demo.api` to verify the two `IMPORTS` edges as well. Use **Inspect symbol** on the intermediate node to open its one-edge path, then use it on the changed leaf to open the changed-line view.

@@ -87,7 +87,7 @@ form .field { margin-top: 7px; }
 .search { flex: 1 1 150px; padding: 0 8px; }
 .search input { font-family: inherit; font-size: 12px; height: 32px; }
 .search input::placeholder { color: #a0a4b9; }
-.symbol-list, .path-list { list-style: none; padding: 0; margin: 0; }
+.symbol-list, .graph-route { list-style: none; padding: 0; margin: 0; }
 .symbol-list { max-height: 420px; overflow: auto; }
 .symbol-list button { display: flex; width: 100%; gap: 10px; align-items: center; background: transparent; border: 0; border-bottom: 1px solid #242634; padding: 11px 15px; text-align: left; min-height: 56px; }
 .symbol-list li:last-child button { border-bottom: 0; }
@@ -106,17 +106,31 @@ form .field { margin-top: 7px; }
 .selection strong { font-size: 15px; }
 .location { display: inline-flex; gap: 6px; align-items: flex-start; color: var(--muted); font: 11px/1.5 var(--mono); overflow-wrap: anywhere; min-width: 0; }
 .location svg { margin-top: 1px; }
-.path-panel, .changes { padding-top: 15px; }
+.evidence-graph, .changes { padding-top: 15px; }
 h3 { font-size: 13px; font-weight: 680; display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
-h3 span { color: var(--muted); font-weight: 450; font-size: 11px; }
-.path-node { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid #37334b; border-radius: 7px; background: #1e1d2c; color: #e6dcff; font-size: 12px; }
-.path-node code { overflow-wrap: anywhere; min-width: 0; }
-.path-node svg { color: #b5a2ef; }
-.path-target { border-color: #4d3c72; }
-.path-target .pill { margin-left: auto; }
-.path-edge { display: flex; align-items: center; gap: 10px; padding: 7px 11px; color: #9d8dc6; }
-.path-edge > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 8px; min-width: 0; }
-.edge-kind { font: 10px var(--mono); color: #d2bcff; }
+.graph-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.graph-heading > span, .graph-empty { color: var(--muted); font-size: 12px; }
+.graph-route { background: #12141d; border: 1px solid #2d3041; border-radius: 9px; padding: 12px; }
+.graph-node { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 7px 9px; border: 1px solid #39374d; border-radius: 7px; background: #1d1d2b; color: #ebe4ff; font-size: 12px; text-align: left; }
+.graph-node code { flex: 1; overflow-wrap: anywhere; min-width: 0; }
+.graph-node-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: #2d2740; color: #c4b1ff; flex-shrink: 0; }
+.graph-node.changed { border-color: #654f8e; }
+.graph-node.direct .graph-node-icon { background: #173b35; color: #9ae8d0; }
+.graph-node.indirect .graph-node-icon { background: #3c302b; color: #ffd0a0; }
+.graph-node:hover, .graph-edge:hover { border-color: #ae9cd8; }
+.graph-node[aria-pressed=true], .graph-edge[aria-pressed=true] { border-color: #c5afff; background: #2c2541; }
+.graph-link { display: flex; align-items: center; gap: 7px; padding: 3px 10px 3px 14px; min-width: 0; color: #b9a7e9; }
+.graph-edge { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-height: 30px; min-width: 0; padding: 5px 7px; background: transparent; border: 1px solid transparent; border-radius: 5px; text-align: left; font: 11px/1.4 var(--mono); }
+.graph-edge code { color: var(--muted); overflow-wrap: anywhere; }
+.graph-edge.call span { color: #d2bcff; }
+.graph-edge.import span { color: #9ae8d0; }
+.graph-detail { display: grid; align-content: start; justify-items: start; gap: 7px; min-height: 68px; margin-top: 10px; padding: 10px 11px; background: #1c1d2b; border: 1px solid #323448; border-radius: 7px; font-size: 12px; }
+.graph-detail h4 { margin: 0; font-size: 12px; color: #d2c9ec; }
+.graph-detail code { overflow-wrap: anywhere; min-width: 0; }
+.graph-endpoints { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 7px; }
+.graph-endpoints svg { color: #b9a7e9; }
+.inspect-symbol { display: flex; align-items: center; gap: 6px; padding: 3px 0; background: transparent; border: 0; color: #d0bdff; font-size: 12px; }
+.inspect-symbol:hover { text-decoration: underline; }
 .change-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 9px 0; color: var(--muted); font-size: 13px; }
 .change-line code { margin-left: 4px; color: #d2bcff; }
 .diagnostics { margin-top: 16px; }
